@@ -1,0 +1,25 @@
+{
+  "name": "pemts",
+  "version": "1.0.0",
+  "description": "The official PEMTS platform.",
+  "main": "src/server.js",
+  "type": "commonjs",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "test": "echo \"Tests coming soon\""
+  },
+  "keywords": [
+    "pemts",
+    "platform",
+    "education",
+    "governance",
+    "ai",
+    "blockchain"
+  ],
+  "author": "Peter Talabi",
+  "license": "MIT",
+  "dependencies": {
+    "express": "^5.1.0"
+  }
+}
