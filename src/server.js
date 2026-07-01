@@ -3,5 +3,5 @@ const app = require("./app");
 const PORT = process.env.PORT || 3000;
 
 app.listen(PORT, () => {
-    console.log(`🚀 PEMTS server running on port ${PORT}`);
+    console.log(`🚀 PEMTS running on port ${PORT}`);
 });
