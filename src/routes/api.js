@@ -8,5 +8,6 @@ router.get("/health", api.health);
 router.get("/version", api.version);
 router.get("/samuel", api.samuel);
 router.get("/roadmap", api.roadmap);
+router.get("/services", api.services);
 
 module.exports = router;

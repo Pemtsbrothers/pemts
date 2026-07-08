@@ -1,3 +1,4 @@
+const services = require("../data/services");
 exports.home = (req, res) => {
     res.json({
         message: "Welcome to the PEMTS API",
@@ -47,5 +48,13 @@ exports.roadmap = (req, res) => {
             "Cloud Services",
             "Africa Expansion"
         ]
+    });
+};
+
+exports.services = (req, res) => {
+    res.json({
+        company: "PEMTS",
+        total: services.length,
+        services
     });
 };
