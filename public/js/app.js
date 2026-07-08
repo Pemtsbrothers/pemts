@@ -1,25 +1,30 @@
-// PEMTS v0.3.0 - Atlas
+async function loadCompany() {
+    try {
+        const response = await fetch("/api/company");
+        const company = await response.json();
+
+        const title = document.querySelector(".hero h1");
+
+        if (title) {
+            title.textContent = company.name;
+        }
+
+        const tagline = document.querySelector(".tagline");
+
+        if (tagline) {
+            tagline.innerHTML = `
+                ${company.mission}<br>
+                <small>Version ${company.version}</small>
+            `;
+        }
+
+        console.log("Company loaded:", company);
+
+    } catch (error) {
+        console.error("Unable to load company information.", error);
+    }
+}
 
 document.addEventListener("DOMContentLoaded", () => {
-
-    const banner = document.querySelector(".status-banner");
-
-    if (banner) {
-
-        const now = new Date();
-
-        banner.innerHTML = `
-            <div class="container">
-                <strong>🟢 Platform Status:</strong>
-                Operational |
-                Nigeria 🇳🇬 First |
-                Azure ☁️ Online |
-                Version <strong>v0.3.0 Atlas</strong>
-                <br>
-                Last Loaded: ${now.toLocaleString()}
-            </div>
-        `;
-
-    }
-
+    loadCompany();
 });

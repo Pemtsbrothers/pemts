@@ -9,5 +9,7 @@ router.get("/version", api.version);
 router.get("/samuel", api.samuel);
 router.get("/roadmap", api.roadmap);
 router.get("/services", api.services);
+router.get("/company", api.company);
+router.get("/projects", api.projects);
 
 module.exports = router;
