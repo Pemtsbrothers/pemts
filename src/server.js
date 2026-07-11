@@ -1,7 +1,11 @@
 const app = require("./app");
+const config = require("./config/config");
 
-const PORT = process.env.PORT || 3000;
-
-app.listen(PORT, () => {
-    console.log(`🚀 PEMTS running on port ${PORT}`);
+app.listen(config.port, () => {
+    console.log("=================================");
+    console.log(`${config.appName}`);
+    console.log(`Version ${config.version} ${config.stage}`);
+    console.log(`Environment: ${config.environment}`);
+    console.log(`Server running on port ${config.port}`);
+    console.log("=================================");
 });
