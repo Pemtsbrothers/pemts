@@ -1,3 +1,4 @@
+const authService = require("../services/authService");
 const userModel = require("../models/userModel");
 const projects = require("../data/projects");
 const services = require("../data/services");
@@ -74,7 +75,7 @@ exports.projects = (req, res) => {
     });
 };
 
-exports.register = (req, res) => {
+exports.register = async (req, res) => {
 
     const { fullName, email, password } = req.body;
 
@@ -84,22 +85,38 @@ exports.register = (req, res) => {
         });
     }
 
-    userModel.createUser(
-        { fullName, email, password },
-        (err, id) => {
+    try {
 
-            if (err) {
-                return res.status(500).json({
-                    error: err.message
+        const hashedPassword = await authService.hashPassword(password);
+
+        userModel.createUser(
+            {
+                fullName,
+                email,
+                password: hashedPassword
+            },
+            (err, id) => {
+
+                if (err) {
+                    return res.status(500).json({
+                        error: err.message
+                    });
+                }
+
+                res.status(201).json({
+                    message: "User created successfully.",
+                    userId: id
                 });
+
             }
+        );
 
-            res.status(201).json({
-                message: "User created successfully.",
-                userId: id
-            });
+    } catch (error) {
 
-        }
-    );
+        res.status(500).json({
+            error: error.message
+        });
+
+    }
 
 };
