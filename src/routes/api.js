@@ -11,5 +11,6 @@ router.get("/roadmap", api.roadmap);
 router.get("/services", api.services);
 router.get("/company", api.company);
 router.get("/projects", api.projects);
+router.post("/register", api.register);
 
 module.exports = router;

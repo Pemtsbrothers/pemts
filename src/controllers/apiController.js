@@ -1,3 +1,4 @@
+const userModel = require("../models/userModel");
 const projects = require("../data/projects");
 const services = require("../data/services");
 const company = require("../data/company");
@@ -71,4 +72,34 @@ exports.projects = (req, res) => {
         total: projects.length,
         projects
     });
+};
+
+exports.register = (req, res) => {
+
+    const { fullName, email, password } = req.body;
+
+    if (!fullName || !email || !password) {
+        return res.status(400).json({
+            error: "All fields are required."
+        });
+    }
+
+    userModel.createUser(
+        { fullName, email, password },
+        (err, id) => {
+
+            if (err) {
+                return res.status(500).json({
+                    error: err.message
+                });
+            }
+
+            res.status(201).json({
+                message: "User created successfully.",
+                userId: id
+            });
+
+        }
+    );
+
 };
