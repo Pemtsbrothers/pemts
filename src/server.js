@@ -1,6 +1,8 @@
 const app = require("./app");
 const config = require("./config/config");
 
+require("./config/database");
+require("./config/initDatabase");
 app.listen(config.port, () => {
     console.log("=================================");
     console.log(`${config.appName}`);
