@@ -120,3 +120,55 @@ exports.register = async (req, res) => {
     }
 
 };
+
+exports.login = async (req, res) => {
+
+    const { email, password } = req.body;
+
+    if (!email || !password) {
+        return res.status(400).json({
+            error: "Email and password are required."
+        });
+    }
+
+    userModel.findUserByEmail(email, async (err, user) => {
+    console.log("User found:", user);
+
+        if (err) {
+            return res.status(500).json({
+                error: err.message
+            });
+        }
+
+        if (!user) {
+            return res.status(401).json({
+                error: "Invalid email or password."
+            });
+        }
+
+        const validPassword = await authService.comparePassword(
+            password,
+            user.password
+        );
+        
+        console.log("Password valid:", validPassword);
+
+        if (!validPassword) {
+            return res.status(401).json({
+                error: "Invalid email or password."
+            });
+        }
+
+        res.json({
+            message: "Login successful.",
+            user: {
+                id: user.id,
+                fullName: user.fullName,
+                email: user.email,
+                role: user.role
+            }
+        });
+
+    });
+
+};

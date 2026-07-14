@@ -12,5 +12,6 @@ router.get("/services", api.services);
 router.get("/company", api.company);
 router.get("/projects", api.projects);
 router.post("/register", api.register);
+router.post("/login", api.login);
 
 module.exports = router;
