@@ -1,11 +1,94 @@
 const bcrypt = require("bcrypt");
 
-const SALT_ROUNDS = 10;
+const userModel = require("../models/userModel");
+const { generateToken } = require("../utils/jwt");
+const { validateRegistration } = require("../utils/validator");
 
-exports.hashPassword = async (password) => {
-    return await bcrypt.hash(password, SALT_ROUNDS);
-};
+// ==============================
+// Register User
+// ==============================
 
-exports.comparePassword = async (password, hash) => {
-    return await bcrypt.compare(password, hash);
+async function registerUser(data) {
+
+    const { fullName, email, password } = data;
+
+    const validation = validateRegistration(data);
+
+    if (!validation.valid) {
+        throw new Error(validation.message);
+    }
+
+    const existingUser = await userModel.findUserByEmail(email);
+
+    if (existingUser) {
+        throw new Error("Email already exists.");
+    }
+
+    const hashedPassword = await bcrypt.hash(password, 10);
+
+    const user = await userModel.createUser(
+        fullName,
+        email,
+        hashedPassword
+    );
+
+    const token = generateToken({
+        id: user.id,
+        email: user.email,
+        role: user.role
+    });
+
+    return {
+        ...user,
+        token
+    };
+
+}
+
+// ==============================
+// Login User
+// ==============================
+
+async function loginUser(data) {
+
+    const { email, password } = data;
+
+    if (!email || !password) {
+        throw new Error("Email and password are required.");
+    }
+
+    const user = await userModel.findUserByEmail(email);
+
+    if (!user) {
+        throw new Error("Invalid email or password.");
+    }
+
+    const passwordMatch = await bcrypt.compare(
+        password,
+        user.password
+    );
+
+    if (!passwordMatch) {
+        throw new Error("Invalid email or password.");
+    }
+
+    const token = generateToken({
+        id: user.id,
+        email: user.email,
+        role: user.role
+    });
+
+    return {
+        id: user.id,
+        fullName: user.fullName,
+        email: user.email,
+        role: user.role,
+        token
+    };
+
+}
+
+module.exports = {
+    registerUser,
+    loginUser
 };

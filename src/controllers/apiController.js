@@ -1,37 +1,40 @@
-const authService = require("../services/authService");
-const userModel = require("../models/userModel");
 const projects = require("../data/projects");
 const services = require("../data/services");
 const company = require("../data/company");
+
+// Home
 exports.home = (req, res) => {
     res.json({
         message: "Welcome to the PEMTS API",
         documentation: "/docs (Coming Soon)",
-        version: "0.3.0",
-        stage: "Foundation"
+        version: "0.4.0",
+        stage: "Atlas"
     });
 };
 
+// Health
 exports.health = (req, res) => {
     res.json({
         status: "OK",
         project: "PEMTS",
-        version: "0.3.0",
-        stage: "Foundation",
+        version: "0.4.0",
+        stage: "Atlas",
         uptime: process.uptime(),
         timestamp: new Date().toISOString()
     });
 };
 
+// Version
 exports.version = (req, res) => {
     res.json({
         name: "PEMTS",
-        version: "0.3.0",
-        stage: "Foundation",
+        version: "0.4.0",
+        stage: "Atlas",
         motto: "Build with Purpose. Scale with Wisdom. Serve with Kindness."
     });
 };
 
+// Samuel AI
 exports.samuel = (req, res) => {
     res.json({
         name: "Samuel AI",
@@ -41,9 +44,10 @@ exports.samuel = (req, res) => {
     });
 };
 
+// Roadmap
 exports.roadmap = (req, res) => {
     res.json({
-        current: "Foundation",
+        current: "Atlas",
         next: [
             "Responsive Website",
             "Samuel AI",
@@ -55,6 +59,7 @@ exports.roadmap = (req, res) => {
     });
 };
 
+// Services
 exports.services = (req, res) => {
     res.json({
         company: "PEMTS",
@@ -63,112 +68,16 @@ exports.services = (req, res) => {
     });
 };
 
+// Company
 exports.company = (req, res) => {
     res.json(company);
 };
 
+// Projects
 exports.projects = (req, res) => {
     res.json({
         company: "PEMTS",
         total: projects.length,
         projects
     });
-};
-
-exports.register = async (req, res) => {
-
-    const { fullName, email, password } = req.body;
-
-    if (!fullName || !email || !password) {
-        return res.status(400).json({
-            error: "All fields are required."
-        });
-    }
-
-    try {
-
-        const hashedPassword = await authService.hashPassword(password);
-
-        userModel.createUser(
-            {
-                fullName,
-                email,
-                password: hashedPassword
-            },
-            (err, id) => {
-
-                if (err) {
-                    return res.status(500).json({
-                        error: err.message
-                    });
-                }
-
-                res.status(201).json({
-                    message: "User created successfully.",
-                    userId: id
-                });
-
-            }
-        );
-
-    } catch (error) {
-
-        res.status(500).json({
-            error: error.message
-        });
-
-    }
-
-};
-
-exports.login = async (req, res) => {
-
-    const { email, password } = req.body;
-
-    if (!email || !password) {
-        return res.status(400).json({
-            error: "Email and password are required."
-        });
-    }
-
-    userModel.findUserByEmail(email, async (err, user) => {
-    console.log("User found:", user);
-
-        if (err) {
-            return res.status(500).json({
-                error: err.message
-            });
-        }
-
-        if (!user) {
-            return res.status(401).json({
-                error: "Invalid email or password."
-            });
-        }
-
-        const validPassword = await authService.comparePassword(
-            password,
-            user.password
-        );
-        
-        console.log("Password valid:", validPassword);
-
-        if (!validPassword) {
-            return res.status(401).json({
-                error: "Invalid email or password."
-            });
-        }
-
-        res.json({
-            message: "Login successful.",
-            user: {
-                id: user.id,
-                fullName: user.fullName,
-                email: user.email,
-                role: user.role
-            }
-        });
-
-    });
-
 };
