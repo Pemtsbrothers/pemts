@@ -1,110 +1,171 @@
 const db = require("../config/database");
 
-// Get all projects
-const getAllProjects = (callback) => {
-    db.all(
-        "SELECT * FROM projects ORDER BY id DESC",
-        [],
-        callback
-    );
-};
+// =====================================
+// Get All Projects
+// =====================================
 
-// Get project by ID
-const getProjectById = (id, callback) => {
-    db.get(
-        "SELECT * FROM projects WHERE id = ?",
-        [id],
-        callback
-    );
-};
+function getAllProjects() {
 
-// Create project
-const createProject = (project, callback) => {
+    return new Promise((resolve, reject) => {
 
-    const sql = `
-        INSERT INTO projects
-        (name, category, status, description)
-        VALUES (?, ?, ?, ?)
-    `;
+        db.all(
+            "SELECT * FROM projects ORDER BY id DESC",
+            [],
+            (err, rows) => {
 
-    db.run(
-        sql,
-        [
-            project.name,
-            project.category,
-            project.status,
-            project.description
-        ],
-        function(err) {
+                if (err) {
+                    return reject(err);
+                }
 
-            if (err) {
-                callback(err);
-                return;
+                resolve(rows);
+
             }
+        );
 
-            callback(null, {
-                id: this.lastID,
-                ...project
-            });
+    });
 
-        }
-    );
-};
+}
 
-// Update project
-const updateProject = (id, project, callback) => {
+// =====================================
+// Get Project By ID
+// =====================================
 
-    const sql = `
-        UPDATE projects
-        SET
-            name = ?,
-            category = ?,
-            status = ?,
-            description = ?
-        WHERE id = ?
-    `;
+function getProjectById(id) {
 
-    db.run(
-        sql,
-        [
-            project.name,
-            project.category,
-            project.status,
-            project.description,
-            id
-        ],
-        function(err) {
+    return new Promise((resolve, reject) => {
 
-            if (err) {
-                callback(err);
-                return;
+        db.get(
+            "SELECT * FROM projects WHERE id = ?",
+            [id],
+            (err, row) => {
+
+                if (err) {
+                    return reject(err);
+                }
+
+                resolve(row);
+
             }
+        );
 
-            callback(null, this.changes);
+    });
 
-        }
-    );
-};
+}
 
-// Delete project
-const deleteProject = (id, callback) => {
+// =====================================
+// Create Project
+// =====================================
 
-    db.run(
-        "DELETE FROM projects WHERE id = ?",
-        [id],
-        function(err) {
+function createProject(project) {
 
-            if (err) {
-                callback(err);
-                return;
+    return new Promise((resolve, reject) => {
+
+        const sql = `
+            INSERT INTO projects
+            (name, category, status, description)
+            VALUES (?, ?, ?, ?)
+        `;
+
+        db.run(
+            sql,
+            [
+                project.name,
+                project.category,
+                project.status,
+                project.description
+            ],
+            function (err) {
+
+                if (err) {
+                    return reject(err);
+                }
+
+                resolve({
+                    id: this.lastID,
+                    ...project
+                });
+
             }
+        );
 
-            callback(null, this.changes);
+    });
 
-        }
-    );
+}
 
-};
+// =====================================
+// Update Project
+// =====================================
+
+function updateProject(id, project) {
+
+    return new Promise((resolve, reject) => {
+
+        const sql = `
+            UPDATE projects
+            SET
+                name = ?,
+                category = ?,
+                status = ?,
+                description = ?
+            WHERE id = ?
+        `;
+
+        db.run(
+            sql,
+            [
+                project.name,
+                project.category,
+                project.status,
+                project.description,
+                id
+            ],
+            function (err) {
+
+                if (err) {
+                    return reject(err);
+                }
+
+                if (this.changes === 0) {
+                    return resolve(null);
+                }
+
+                resolve({
+                    id,
+                    ...project
+                });
+
+            }
+        );
+
+    });
+
+}
+
+// =====================================
+// Delete Project
+// =====================================
+
+function deleteProject(id) {
+
+    return new Promise((resolve, reject) => {
+
+        db.run(
+            "DELETE FROM projects WHERE id = ?",
+            [id],
+            function (err) {
+
+                if (err) {
+                    return reject(err);
+                }
+
+                resolve(this.changes > 0);
+
+            }
+        );
+
+    });
+
+}
 
 module.exports = {
     getAllProjects,

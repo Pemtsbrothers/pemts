@@ -3,28 +3,40 @@ const express = require("express");
 const router = express.Router();
 
 const projectController = require("../controllers/projectController");
-const authMiddleware = require("../middleware/authMiddleware");
 
+const authenticate = require("../middleware/authMiddleware");
+const adminOnly = require("../middleware/adminMiddleware");
+
+// =====================================
 // Public Routes
+// =====================================
+
 router.get("/", projectController.getAllProjects);
+
 router.get("/:id", projectController.getProjectById);
 
+// =====================================
 // Protected Routes
+// =====================================
+
 router.post(
     "/",
-    authMiddleware,
+    authenticate,
+    adminOnly,
     projectController.createProject
 );
 
 router.put(
     "/:id",
-    authMiddleware,
+    authenticate,
+    adminOnly,
     projectController.updateProject
 );
 
 router.delete(
     "/:id",
-    authMiddleware,
+    authenticate,
+    adminOnly,
     projectController.deleteProject
 );
 
