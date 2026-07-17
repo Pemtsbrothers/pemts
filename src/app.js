@@ -1,8 +1,14 @@
 const express = require("express");
 const path = require("path");
 
+const swaggerUi = require("swagger-ui-express");
+const swaggerSpec = require("./config/swagger");
+
 const apiRoutes = require("./routes/api");
 const v1Routes = require("./routes");
+
+const logger = require("./middleware/loggerMiddleware");
+const errorHandler = require("./middleware/errorHandler");
 
 const app = express();
 
@@ -12,6 +18,12 @@ const app = express();
 
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
+
+// ==========================================
+// Request Logger
+// ==========================================
+
+app.use(logger);
 
 // ==========================================
 // Static Website
@@ -32,6 +44,16 @@ app.use("/api", apiRoutes);
 app.use("/api/v1", v1Routes);
 
 // ==========================================
+// Swagger API Documentation
+// ==========================================
+
+app.use(
+    "/docs",
+    swaggerUi.serve,
+    swaggerUi.setup(swaggerSpec)
+);
+
+// ==========================================
 // Root Route
 // ==========================================
 
@@ -49,5 +71,11 @@ app.use((req, res) => {
         message: "Route not found."
     });
 });
+
+// ==========================================
+// Global Error Handler
+// ==========================================
+
+app.use(errorHandler);
 
 module.exports = app;

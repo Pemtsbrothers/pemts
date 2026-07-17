@@ -1,33 +1,29 @@
 const userModel = require("../models/userModel");
+const asyncHandler = require("../utils/asyncHandler");
 
-async function profile(req, res) {
+// =====================================
+// Get Current User Profile
+// =====================================
 
-    try {
+const profile = asyncHandler(async (req, res) => {
 
-        const user = await userModel.findUserById(req.user.id);
+    const user = await userModel.findUserById(req.user.id);
 
-        if (!user) {
-            return res.status(404).json({
-                success: false,
-                message: "User not found."
-            });
-        }
+    if (!user) {
 
-        res.json({
-            success: true,
-            data: user
-        });
+        const error = new Error("User not found.");
+        error.status = 404;
 
-    } catch (err) {
-
-        res.status(500).json({
-            success: false,
-            message: "Internal server error."
-        });
+        throw error;
 
     }
 
-}
+    res.json({
+        success: true,
+        data: user
+    });
+
+});
 
 module.exports = {
     profile
