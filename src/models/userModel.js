@@ -67,8 +67,127 @@ function findUserById(id) {
     });
 }
 
+// =====================================
+// Count All Users
+// =====================================
+
+function countUsers() {
+
+    return new Promise((resolve, reject) => {
+
+        db.get(
+            `
+            SELECT COUNT(*) AS total
+            FROM users
+            `,
+            [],
+            (err, row) => {
+
+                if (err) return reject(err);
+
+                resolve(row.total);
+
+            }
+        );
+
+    });
+
+}
+
+// =====================================
+// Get All Users
+// =====================================
+
+function getAllUsers() {
+
+    return new Promise((resolve, reject) => {
+
+        db.all(
+            `
+            SELECT
+                id,
+                fullName,
+                email,
+                role,
+                createdAt
+            FROM users
+            ORDER BY id DESC
+            `,
+            [],
+            (err, rows) => {
+
+                if (err) return reject(err);
+
+                resolve(rows);
+
+            }
+        );
+
+    });
+
+}
+
+// =====================================
+// Update User
+// =====================================
+
+function updateUser(id, fullName, role) {
+
+    return new Promise((resolve, reject) => {
+
+        db.run(
+            `
+            UPDATE users
+            SET fullName = ?, role = ?
+            WHERE id = ?
+            `,
+            [fullName, role, id],
+            function (err) {
+
+                if (err) return reject(err);
+
+                resolve(this.changes);
+
+            }
+        );
+
+    });
+
+}
+
+// =====================================
+// Delete User
+// =====================================
+
+function deleteUser(id) {
+
+    return new Promise((resolve, reject) => {
+
+        db.run(
+            `
+            DELETE FROM users
+            WHERE id = ?
+            `,
+            [id],
+            function (err) {
+
+                if (err) return reject(err);
+
+                resolve(this.changes);
+
+            }
+        );
+
+    });
+
+}
+
 module.exports = {
     createUser,
     findUserByEmail,
-    findUserById
+    findUserById,
+    getAllUsers,
+    updateUser,
+    deleteUser,
+    countUsers
 };

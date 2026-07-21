@@ -6,6 +6,7 @@ const authRoutes = require("./authRoutes");
 const userRoutes = require("./userRoutes");
 const projectRoutes = require("./projectRoutes");
 const serviceRoutes = require("./serviceRoutes");
+const dashboardRoutes = require("./dashboardRoutes");
 
 // ========================================
 // API v1 Routes
@@ -18,6 +19,8 @@ router.use("/users", userRoutes);
 router.use("/projects", projectRoutes);
 
 router.use("/services", serviceRoutes);
+
+router.use("/dashboard", dashboardRoutes);
 
 // ========================================
 // Health Check

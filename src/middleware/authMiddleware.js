@@ -21,10 +21,13 @@ function authenticate(req, res, next) {
 
     try {
 
-        const decoded = jwt.verify(
-            token,
-            process.env.JWT_SECRET || "pemts-secret-key"
-        );
+        const decoded = jwt.verify( 
+
+    token,
+
+    process.env.JWT_SECRET || "pemts-development-secret"
+
+);
 
         req.user = decoded;
 

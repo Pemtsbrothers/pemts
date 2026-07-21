@@ -167,10 +167,38 @@ function deleteProject(id) {
 
 }
 
+// =====================================
+// Count Projects
+// =====================================
+
+function countProjects() {
+
+    return new Promise((resolve, reject) => {
+
+        db.get(
+            `
+            SELECT COUNT(*) AS total
+            FROM projects
+            `,
+            [],
+            (err, row) => {
+
+                if (err) return reject(err);
+
+                resolve(row.total);
+
+            }
+        );
+
+    });
+
+}
+
 module.exports = {
+    createProject,
     getAllProjects,
     getProjectById,
-    createProject,
     updateProject,
-    deleteProject
+    deleteProject,
+    countProjects
 };

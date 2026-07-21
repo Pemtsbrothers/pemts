@@ -1,0 +1,28 @@
+### PEMTS API
+
+GET http://localhost:3000/api/v1
+
+###
+
+### Register User
+
+POST http://localhost:3000/api/v1/auth/register
+Content-Type: application/json
+
+{
+    "fullName": "Atlas Test",
+    "email": "atlas@example.com",
+    "password": "atlas123"
+}
+
+###
+
+### Login
+
+POST http://localhost:3000/api/v1/auth/login
+Content-Type: application/json
+
+{
+    "email": "atlas@example.com",
+    "password": "atlas123"
+}
