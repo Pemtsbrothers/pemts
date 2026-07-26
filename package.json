@@ -1,6 +1,6 @@
 {
   "name": "pemts",
-  "version": "0.6.0",
+  "version": "0.6.1",
   "description": "The official PEMTS platform.",
   "main": "src/server.js",
   "type": "commonjs",
