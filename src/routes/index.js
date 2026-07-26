@@ -1,5 +1,7 @@
 const express = require("express");
 
+const config = require("../config/config");
+
 const router = express.Router();
 
 const authRoutes = require("./authRoutes");
@@ -30,7 +32,7 @@ router.get("/", (req, res) => {
     res.json({
         success: true,
         message: "PEMTS Platform API v1",
-        version: "0.4.0",
+        version: config.version,
         status: "Running"
     });
 });

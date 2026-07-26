@@ -1,87 +1,56 @@
 const serviceService = require("../services/serviceService");
 
+const asyncHandler = require("../utils/asyncHandler");
+
 // =====================================
 // Get All Services
 // =====================================
 
-async function getAllServices(req, res) {
+const getAllServices = asyncHandler(async (req, res) => {
 
-    try {
+    const services = await serviceService.getServices();
 
-        const services = await serviceService.getServices();
+    res.json({
+        success: true,
+        data: services
+    });
 
-        res.json({
-            success: true,
-            data: services
-        });
-
-    } catch (error) {
-
-        res.status(500).json({
-            success: false,
-            message: error.message
-        });
-
-    }
-
-}
+});
 
 // =====================================
 // Get One Service
 // =====================================
 
-async function getService(req, res) {
+const getService = asyncHandler(async (req, res) => {
 
-    try {
+    const service = await serviceService.getService(
+        req.params.id
+    );
 
-        const service = await serviceService.getService(
-            req.params.id
-        );
+    res.json({
+        success: true,
+        data: service
+    });
 
-        res.json({
-            success: true,
-            data: service
-        });
-
-    } catch (error) {
-
-        res.status(404).json({
-            success: false,
-            message: error.message
-        });
-
-    }
-
-}
+});
 
 // =====================================
 // Create Service
 // =====================================
 
-async function createService(req, res) {
+const createService = asyncHandler(async (req, res) => {
 
-    try {
+    const service = await serviceService.createService(
+        req.body
+    );
 
-        const service = await serviceService.createService(
-            req.body
-        );
+    res.status(201).json({
+        success: true,
+        message: "Service created successfully.",
+        data: service
+    });
 
-        res.status(201).json({
-            success: true,
-            message: "Service created successfully.",
-            data: service
-        });
-
-    } catch (error) {
-
-        res.status(400).json({
-            success: false,
-            message: error.message
-        });
-
-    }
-
-}
+});
 
 module.exports = {
 

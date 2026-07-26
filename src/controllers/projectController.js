@@ -1,4 +1,5 @@
 const projectService = require("../services/projectService");
+const asyncHandler = require("../utils/asyncHandler");
 
 // =====================================
 // Validate Project ID
@@ -12,33 +13,22 @@ function isValidId(id) {
 // Get All Projects
 // =====================================
 
-const getAllProjects = async (req, res) => {
+const getAllProjects = asyncHandler(async (req, res) => {
 
-    try {
+    const projects = await projectService.getAllProjects();
 
-        const projects = await projectService.getAllProjects();
+    res.status(200).json({
+        success: true,
+        data: projects
+    });
 
-        res.status(200).json({
-            success: true,
-            data: projects
-        });
-
-    } catch (error) {
-
-        res.status(500).json({
-            success: false,
-            message: error.message
-        });
-
-    }
-
-};
+});
 
 // =====================================
 // Get Project By ID
 // =====================================
 
-const getProjectById = async (req, res) => {
+const getProjectById = asyncHandler(async (req, res) => {
 
     if (!isValidId(req.params.id)) {
         return res.status(400).json({
@@ -47,65 +37,43 @@ const getProjectById = async (req, res) => {
         });
     }
 
-    try {
+    const project = await projectService.getProjectById(req.params.id);
 
-        const project = await projectService.getProjectById(req.params.id);
-
-        if (!project) {
-            return res.status(404).json({
-                success: false,
-                message: "Project not found."
-            });
-        }
-
-        res.status(200).json({
-            success: true,
-            data: project
-        });
-
-    } catch (error) {
-
-        res.status(500).json({
+    if (!project) {
+        return res.status(404).json({
             success: false,
-            message: error.message
+            message: "Project not found."
         });
-
     }
 
-};
+    res.status(200).json({
+        success: true,
+        data: project
+    });
+
+});
 
 // =====================================
 // Create Project
 // =====================================
 
-const createProject = async (req, res) => {
+const createProject = asyncHandler(async (req, res) => {
 
-    try {
+    const project = await projectService.createProject(req.body);
 
-        const project = await projectService.createProject(req.body);
+    res.status(201).json({
+        success: true,
+        message: "Project created successfully.",
+        data: project
+    });
 
-        res.status(201).json({
-            success: true,
-            message: "Project created successfully.",
-            data: project
-        });
-
-    } catch (error) {
-
-        res.status(400).json({
-            success: false,
-            message: error.message
-        });
-
-    }
-
-};
+});
 
 // =====================================
 // Update Project
 // =====================================
 
-const updateProject = async (req, res) => {
+const updateProject = asyncHandler(async (req, res) => {
 
     if (!isValidId(req.params.id)) {
         return res.status(400).json({
@@ -114,42 +82,31 @@ const updateProject = async (req, res) => {
         });
     }
 
-    try {
+    const project = await projectService.updateProject(
+        req.params.id,
+        req.body
+    );
 
-        const project = await projectService.updateProject(
-            req.params.id,
-            req.body
-        );
-
-        if (!project) {
-            return res.status(404).json({
-                success: false,
-                message: "Project not found."
-            });
-        }
-
-        res.status(200).json({
-            success: true,
-            message: "Project updated successfully.",
-            data: project
-        });
-
-    } catch (error) {
-
-        res.status(400).json({
+    if (!project) {
+        return res.status(404).json({
             success: false,
-            message: error.message
+            message: "Project not found."
         });
-
     }
 
-};
+    res.status(200).json({
+        success: true,
+        message: "Project updated successfully.",
+        data: project
+    });
+
+});
 
 // =====================================
 // Delete Project
 // =====================================
 
-const deleteProject = async (req, res) => {
+const deleteProject = asyncHandler(async (req, res) => {
 
     if (!isValidId(req.params.id)) {
         return res.status(400).json({
@@ -158,32 +115,21 @@ const deleteProject = async (req, res) => {
         });
     }
 
-    try {
+    const deleted = await projectService.deleteProject(req.params.id);
 
-        const deleted = await projectService.deleteProject(req.params.id);
-
-        if (!deleted) {
-            return res.status(404).json({
-                success: false,
-                message: "Project not found."
-            });
-        }
-
-        res.status(200).json({
-            success: true,
-            message: "Project deleted successfully."
-        });
-
-    } catch (error) {
-
-        res.status(500).json({
+    if (!deleted) {
+        return res.status(404).json({
             success: false,
-            message: error.message
+            message: "Project not found."
         });
-
     }
 
-};
+    res.status(200).json({
+        success: true,
+        message: "Project deleted successfully."
+    });
+
+});
 
 module.exports = {
     getAllProjects,
