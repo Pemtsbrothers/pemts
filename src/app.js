@@ -1,3 +1,6 @@
+const swaggerUi = require("swagger-ui-express");
+const swaggerSpec = require("./docs/swagger");
+
 const express = require("express");
 const path = require("path");
 
@@ -61,6 +64,16 @@ app.use("/api", apiRoutes);
 // ==========================================
 
 app.use("/api/v1", v1Routes);
+
+// ==========================================
+// Swagger Documentation
+// ==========================================
+
+app.use(
+    "/api-docs",
+    swaggerUi.serve,
+    swaggerUi.setup(swaggerSpec)
+);
 
 // ==========================================
 // Root Route

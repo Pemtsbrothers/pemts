@@ -5,9 +5,7 @@ const userModel = require("../models/userModel");
 // =====================================
 
 async function getUsers() {
-
     return await userModel.getAllUsers();
-
 }
 
 // =====================================
@@ -23,7 +21,6 @@ async function getUser(id) {
     }
 
     return user;
-
 }
 
 // =====================================
@@ -38,14 +35,17 @@ async function updateUser(id, data) {
         throw new Error("User not found.");
     }
 
+    // Preserve existing values if they are not supplied
+    const fullName = data.fullName ?? user.fullName;
+    const role = data.role ?? user.role;
+
     await userModel.updateUser(
         id,
-        data.fullName,
-        data.role
+        fullName,
+        role
     );
 
     return await userModel.findUserById(id);
-
 }
 
 // =====================================
@@ -61,10 +61,9 @@ async function deleteUser(id) {
     }
 
     await userModel.deleteUser(id);
-
-    return;
-
 }
+
+// =====================================
 
 module.exports = {
     getUsers,
