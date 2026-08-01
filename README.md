@@ -1,63 +1,222 @@
-# PEMTS
+# PEMTS Platform
 
-> Building technology that promotes peace, calmness, kindness, and mentoring.
+> **Building technology that promotes peace, calmness, kindness, and mentoring.**
 
-## Overview
+---
 
-PEMTS is an evolving technology platform dedicated to creating innovative digital solutions that empower individuals, communities, and organizations.
+# Overview
 
-This repository is the official home of the PEMTS platform.
+PEMTS Platform is a modern technology platform focused on building scalable digital solutions that empower individuals, communities, organizations, and future innovators.
 
-## Current Status
+The platform is being developed with a strong emphasis on clean architecture, maintainability, security, and long-term sustainability.
 
-🚧 Under active development.
+PEMTS is more than software—it is a vision to build technology that creates lasting impact.
 
-## Technology Stack
+---
 
-- Node.js
-- Express.js
-- Azure App Service
-- GitHub
+# Current Release
 
-## Project Structure
+**Release:** Atlas v0.6.1
 
-```
-src/
-docs/
-public/
-tests/
-scripts/
-```
+**Status:** Stable Backend Foundation
 
-## Running Locally
+Atlas represents the first major backend milestone of the PEMTS Platform, introducing a scalable REST API architecture, authentication system, documentation, and security foundation for future releases.
 
-Install dependencies:
+---
 
-```bash
-npm install
-```
+# Vision
 
-Start the application:
-
-```bash
-npm start
-```
-
-Development mode:
-
-```bash
-npm run dev
-```
-
-## Vision
-
-PEMTS exists to create technology that advances:
+PEMTS exists to build technology that advances:
 
 - Peace
 - Calmness
 - Kindness
 - Mentoring
 
-## Author
+Our goal is to create digital products that positively impact Africa while remaining globally competitive.
 
-Peter Talabi
+---
+
+# Features
+
+Current capabilities include:
+
+- REST API
+- JWT Authentication
+- User Registration & Login
+- Role-Based Access Control (Admin/User)
+- Dashboard API
+- Project Management API
+- Service Management API
+- SQLite Database
+- Swagger API Documentation
+- Versioned API (`/api/v1`)
+- Public API Endpoints
+- Standardized API Responses
+- Security Middleware
+- Input Validation
+
+---
+
+# Technology Stack
+
+## Backend
+
+- Node.js
+- Express.js
+
+## Database
+
+- SQLite
+
+## Authentication & Security
+
+- JSON Web Token (JWT)
+- Helmet
+- CORS
+- Express Rate Limit
+
+## Documentation
+
+- Swagger UI
+- OpenAPI 3.0
+
+## Development Tools
+
+- Git
+- GitHub
+- Visual Studio Code
+
+---
+
+# Project Structure
+
+```
+src/
+├── config/
+├── controllers/
+├── docs/
+├── middleware/
+├── models/
+├── routes/
+├── services/
+├── utils/
+├── validators/
+
+database/
+public/
+tests/
+```
+
+---
+
+# Getting Started
+
+## Install Dependencies
+
+```bash
+npm install
+```
+
+## Start the Server
+
+```bash
+npm start
+```
+
+## Development Mode
+
+```bash
+npm run dev
+```
+
+---
+
+# API Documentation
+
+After starting the server, Swagger documentation is available at:
+
+```
+http://localhost:3000/api-docs
+```
+
+---
+
+# API Version
+
+Current API version:
+
+```
+v1
+```
+
+Example:
+
+```
+http://localhost:3000/api/v1
+```
+
+---
+
+# Security
+
+PEMTS Platform includes multiple layers of security:
+
+- JWT Authentication
+- Role-Based Authorization
+- Helmet
+- CORS Protection
+- Rate Limiting
+- Request Validation
+- Centralized Error Handling
+
+---
+
+# Roadmap
+
+## Atlas v0.6.x
+
+- Backend Foundation
+- Authentication
+- Database
+- Documentation
+- Security
+
+## Atlas v0.7.0
+
+Planned features include:
+
+- User Identity System
+- Display Name & Legal Name
+- User Profiles
+- Profile Settings
+- Email Verification
+- Password Reset
+
+---
+
+# Contributing
+
+PEMTS is currently under active development.
+
+Contribution guidelines will be published in future releases.
+
+---
+
+# License
+
+This project is licensed under the MIT License.
+
+---
+
+# Author
+
+**Peter Talabi**
+
+Founder, PEMTS Platform
+
+---
+
+# Building for Africa. Impacting the World.
+
+**PEMTS Platform**
