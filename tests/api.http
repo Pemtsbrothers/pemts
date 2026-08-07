@@ -1,28 +1,86 @@
-### PEMTS API
+@token = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6NiwiZW1haWwiOiJwZXRlcnRhbGFiaTQwMEBnbWFpbC5jb20iLCJyb2xlIjoiYWRtaW4iLCJpYXQiOjE3ODU2NzM0OTAsImV4cCI6MTc4NjI3ODI5MH0.AGIzWfcF4dodA76MVCXyOCRj6iXa5BvnBauj8Ppx-Xs
+
+### =====================================
+### PEMTS Platform API
+### =====================================
 
 GET http://localhost:3000/api/v1
 
 ###
 
+### =====================================
+### Health Check
+### =====================================
+
+GET http://localhost:3000/api/health
+
+###
+
+### =====================================
+### API Version
+### =====================================
+
+GET http://localhost:3000/api/version
+
+###
+
+### =====================================
 ### Register User
+### =====================================
 
 POST http://localhost:3000/api/v1/auth/register
 Content-Type: application/json
 
 {
-    "fullName": "Atlas Test",
-    "email": "atlas@example.com",
-    "password": "atlas123"
+    "fullName": "Peter Talabi",
+    "email": "petertalabi400@gmail.com",
+    "password": "Nania@$2004"
 }
 
 ###
 
+### =====================================
 ### Login
+### =====================================
 
 POST http://localhost:3000/api/v1/auth/login
 Content-Type: application/json
 
 {
-    "email": "atlas@example.com",
-    "password": "atlas123"
+    "email": "petertalabi400@gmail.com",
+    "password": "Nania@$2004"
 }
+
+###
+
+### =====================================
+### Projects
+### =====================================
+
+GET http://localhost:3000/api/v1/projects
+
+###
+
+### =====================================
+### Services
+### =====================================
+
+GET http://localhost:3000/api/v1/services
+
+###
+
+### =====================================
+### Dashboard (Requires JWT)
+### =====================================
+
+GET http://localhost:3000/api/v1/dashboard
+Authorization: Bearer {{token}}
+
+###
+
+### =====================================
+### Users (Requires Admin JWT)
+### =====================================
+
+GET http://localhost:3000/api/v1/users
+Authorization: Bearer {{token}}

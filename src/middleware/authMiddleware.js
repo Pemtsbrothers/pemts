@@ -9,10 +9,16 @@ function authenticate(req, res, next) {
     const authHeader = req.headers.authorization;
 
     if (!authHeader) {
+
         return res.status(401).json({
             success: false,
-            message: "Access denied. No token provided."
+            message: "Access denied. No token provided.",
+            data: null,
+            meta: {
+                timestamp: new Date().toISOString()
+            }
         });
+
     }
 
     const token = authHeader.startsWith("Bearer ")
@@ -21,13 +27,10 @@ function authenticate(req, res, next) {
 
     try {
 
-        const decoded = jwt.verify( 
-
-    token,
-
-    process.env.JWT_SECRET || "pemts-development-secret"
-
-);
+        const decoded = jwt.verify(
+            token,
+            process.env.JWT_SECRET || "pemts-development-secret"
+        );
 
         req.user = decoded;
 
@@ -37,7 +40,11 @@ function authenticate(req, res, next) {
 
         return res.status(401).json({
             success: false,
-            message: "Invalid or expired token."
+            message: "Invalid or expired token.",
+            data: null,
+            meta: {
+                timestamp: new Date().toISOString()
+            }
         });
 
     }

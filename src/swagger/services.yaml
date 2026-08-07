@@ -1,1 +1,82 @@
-openapi: 3.0.0
+paths:
+
+  /services:
+
+    get:
+      summary: Get all services
+      tags:
+        - Services
+
+      responses:
+        "200":
+          description: Services retrieved successfully
+
+    post:
+      summary: Create a new service
+      tags:
+        - Services
+
+      security:
+        - bearerAuth: []
+
+      requestBody:
+        required: true
+
+        content:
+          application/json:
+
+            schema:
+              type: object
+
+              required:
+                - name
+                - description
+
+              properties:
+
+                name:
+                  type: string
+                  example: AI Consulting
+
+                description:
+                  type: string
+                  example: Enterprise AI consulting and architecture services.
+
+      responses:
+
+        "201":
+          description: Service created successfully
+
+        "400":
+          description: Validation error
+
+        "401":
+          description: Unauthorized
+
+
+  /services/{id}:
+
+    get:
+      summary: Get service by ID
+
+      tags:
+        - Services
+
+      parameters:
+
+        - in: path
+
+          name: id
+
+          required: true
+
+          schema:
+            type: integer
+
+      responses:
+
+        "200":
+          description: Service retrieved successfully
+
+        "404":
+          description: Service not found

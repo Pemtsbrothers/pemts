@@ -1,3 +1,5 @@
+const { errorResponse } = require("../utils/apiResponse");
+
 // =====================================
 // User Validator
 // =====================================
@@ -10,31 +12,46 @@ function validateUserUpdate(req, res, next) {
         role
     } = req.body;
 
+    // =====================================
     // Full Name
+    // =====================================
+
     if (fullName !== undefined) {
 
         if (fullName.trim().length < 3) {
-            return res.status(400).json({
-                success: false,
-                message: "Full name must be at least 3 characters."
-            });
+
+            return errorResponse(
+                res,
+                "Full name must be at least 3 characters.",
+                400
+            );
+
         }
 
     }
 
+    // =====================================
     // Email
+    // =====================================
+
     if (email !== undefined) {
 
         if (!email.includes("@")) {
-            return res.status(400).json({
-                success: false,
-                message: "A valid email is required."
-            });
+
+            return errorResponse(
+                res,
+                "A valid email is required.",
+                400
+            );
+
         }
 
     }
 
+    // =====================================
     // Role
+    // =====================================
+
     if (role !== undefined) {
 
         const roles = [
@@ -43,10 +60,13 @@ function validateUserUpdate(req, res, next) {
         ];
 
         if (!roles.includes(role)) {
-            return res.status(400).json({
-                success: false,
-                message: "Role must be either admin or user."
-            });
+
+            return errorResponse(
+                res,
+                "Role must be either admin or user.",
+                400
+            );
+
         }
 
     }

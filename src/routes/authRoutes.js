@@ -1,21 +1,46 @@
 const express = require("express");
 
-const router = express.Router();
-
 const authController = require("../controllers/authController");
+
+const router = express.Router();
 
 /**
  * @swagger
  * tags:
  *   - name: Authentication
- *     description: User authentication
+ *     description: User authentication endpoints
  */
+
+/**
+ * @swagger
+ * /auth/register:
+ *   post:
+ *     summary: Register a new user
+ *     tags: [Authentication]
+ *     requestBody:
+ *       required: true
+ *       content:
+ *         application/json:
+ *           example:
+ *             fullName: Atlas Administrator
+ *             email: atlas@example.com
+ *             password: atlas123
+ *     responses:
+ *       201:
+ *         description: User registered successfully
+ *       400:
+ *         description: Validation error
+ */
+router.post(
+    "/register",
+    authController.register
+);
 
 /**
  * @swagger
  * /auth/login:
  *   post:
- *     summary: Login user
+ *     summary: Login an existing user
  *     tags: [Authentication]
  *     requestBody:
  *       required: true
@@ -33,31 +58,6 @@ const authController = require("../controllers/authController");
 router.post(
     "/login",
     authController.login
-);
-
-/**
- * @swagger
- * /auth/register:
- *   post:
- *     summary: Register new user
- *     tags: [Authentication]
- *     requestBody:
- *       required: true
- *       content:
- *         application/json:
- *           example:
- *             fullName: Atlas Administrator
- *             email: atlas@example.com
- *             password: atlas123
- *     responses:
- *       201:
- *         description: User registered
- *       400:
- *         description: Validation error
- */
-router.post(
-    "/register",
-    authController.register
 );
 
 module.exports = router;

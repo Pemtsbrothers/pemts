@@ -1,8 +1,8 @@
 const db = require("../config/database");
 
-// ==============================
+// =====================================
 // Get All Services
-// ==============================
+// =====================================
 
 function getAllServices() {
 
@@ -17,7 +17,9 @@ function getAllServices() {
             [],
             (err, rows) => {
 
-                if (err) return reject(err);
+                if (err) {
+                    return reject(err);
+                }
 
                 resolve(rows);
 
@@ -28,9 +30,9 @@ function getAllServices() {
 
 }
 
-// ==============================
+// =====================================
 // Get Service By ID
-// ==============================
+// =====================================
 
 function getServiceById(id) {
 
@@ -45,7 +47,9 @@ function getServiceById(id) {
             [id],
             (err, row) => {
 
-                if (err) return reject(err);
+                if (err) {
+                    return reject(err);
+                }
 
                 resolve(row);
 
@@ -56,9 +60,9 @@ function getServiceById(id) {
 
 }
 
-// ==============================
+// =====================================
 // Create Service
-// ==============================
+// =====================================
 
 function createService(name, description) {
 
@@ -66,14 +70,18 @@ function createService(name, description) {
 
         db.run(
             `
-            INSERT INTO services
-            (name, description)
+            INSERT INTO services (
+                name,
+                description
+            )
             VALUES (?, ?)
             `,
             [name, description],
             function (err) {
 
-                if (err) return reject(err);
+                if (err) {
+                    return reject(err);
+                }
 
                 resolve({
                     id: this.lastID,
@@ -88,9 +96,9 @@ function createService(name, description) {
 
 }
 
-// ==============================
+// =====================================
 // Count Services
-// ==============================
+// =====================================
 
 function countServices() {
 
@@ -104,7 +112,9 @@ function countServices() {
             [],
             (err, row) => {
 
-                if (err) return reject(err);
+                if (err) {
+                    return reject(err);
+                }
 
                 resolve(row.total);
 
@@ -116,13 +126,8 @@ function countServices() {
 }
 
 module.exports = {
-
     getAllServices,
-
     getServiceById,
-
     createService,
-
     countServices
-
 };

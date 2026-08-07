@@ -1,5 +1,7 @@
+const { errorResponse } = require("../utils/apiResponse");
+
 // =====================================
-// Authentication Validator
+// Register Validator
 // =====================================
 
 function validateRegister(req, res, next) {
@@ -11,24 +13,27 @@ function validateRegister(req, res, next) {
     } = req.body;
 
     if (!fullName || fullName.trim().length < 3) {
-        return res.status(400).json({
-            success: false,
-            message: "Full name must be at least 3 characters."
-        });
+        return errorResponse(
+            res,
+            "Full name must be at least 3 characters.",
+            400
+        );
     }
 
     if (!email || !email.includes("@")) {
-        return res.status(400).json({
-            success: false,
-            message: "A valid email is required."
-        });
+        return errorResponse(
+            res,
+            "A valid email is required.",
+            400
+        );
     }
 
     if (!password || password.length < 6) {
-        return res.status(400).json({
-            success: false,
-            message: "Password must be at least 6 characters."
-        });
+        return errorResponse(
+            res,
+            "Password must be at least 6 characters.",
+            400
+        );
     }
 
     next();
@@ -47,17 +52,19 @@ function validateLogin(req, res, next) {
     } = req.body;
 
     if (!email) {
-        return res.status(400).json({
-            success: false,
-            message: "Email is required."
-        });
+        return errorResponse(
+            res,
+            "Email is required.",
+            400
+        );
     }
 
     if (!password) {
-        return res.status(400).json({
-            success: false,
-            message: "Password is required."
-        });
+        return errorResponse(
+            res,
+            "Password is required.",
+            400
+        );
     }
 
     next();

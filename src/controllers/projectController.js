@@ -19,7 +19,11 @@ const getAllProjects = asyncHandler(async (req, res) => {
 
     res.status(200).json({
         success: true,
-        data: projects
+        message: "Projects retrieved successfully.",
+        data: projects,
+        meta: {
+            timestamp: new Date().toISOString()
+        }
     });
 
 });
@@ -33,7 +37,10 @@ const getProjectById = asyncHandler(async (req, res) => {
     if (!isValidId(req.params.id)) {
         return res.status(400).json({
             success: false,
-            message: "Invalid project ID."
+            message: "Invalid project ID.",
+            meta: {
+                timestamp: new Date().toISOString()
+            }
         });
     }
 
@@ -42,13 +49,20 @@ const getProjectById = asyncHandler(async (req, res) => {
     if (!project) {
         return res.status(404).json({
             success: false,
-            message: "Project not found."
+            message: "Project not found.",
+            meta: {
+                timestamp: new Date().toISOString()
+            }
         });
     }
 
     res.status(200).json({
         success: true,
-        data: project
+        message: "Project retrieved successfully.",
+        data: project,
+        meta: {
+            timestamp: new Date().toISOString()
+        }
     });
 
 });
@@ -64,7 +78,10 @@ const createProject = asyncHandler(async (req, res) => {
     res.status(201).json({
         success: true,
         message: "Project created successfully.",
-        data: project
+        data: project,
+        meta: {
+            timestamp: new Date().toISOString()
+        }
     });
 
 });
@@ -78,7 +95,10 @@ const updateProject = asyncHandler(async (req, res) => {
     if (!isValidId(req.params.id)) {
         return res.status(400).json({
             success: false,
-            message: "Invalid project ID."
+            message: "Invalid project ID.",
+            meta: {
+                timestamp: new Date().toISOString()
+            }
         });
     }
 
@@ -90,14 +110,20 @@ const updateProject = asyncHandler(async (req, res) => {
     if (!project) {
         return res.status(404).json({
             success: false,
-            message: "Project not found."
+            message: "Project not found.",
+            meta: {
+                timestamp: new Date().toISOString()
+            }
         });
     }
 
     res.status(200).json({
         success: true,
         message: "Project updated successfully.",
-        data: project
+        data: project,
+        meta: {
+            timestamp: new Date().toISOString()
+        }
     });
 
 });
@@ -111,7 +137,10 @@ const deleteProject = asyncHandler(async (req, res) => {
     if (!isValidId(req.params.id)) {
         return res.status(400).json({
             success: false,
-            message: "Invalid project ID."
+            message: "Invalid project ID.",
+            meta: {
+                timestamp: new Date().toISOString()
+            }
         });
     }
 
@@ -120,13 +149,20 @@ const deleteProject = asyncHandler(async (req, res) => {
     if (!deleted) {
         return res.status(404).json({
             success: false,
-            message: "Project not found."
+            message: "Project not found.",
+            meta: {
+                timestamp: new Date().toISOString()
+            }
         });
     }
 
     res.status(200).json({
         success: true,
-        message: "Project deleted successfully."
+        message: "Project deleted successfully.",
+        data: null,
+        meta: {
+            timestamp: new Date().toISOString()
+        }
     });
 
 });

@@ -26,7 +26,7 @@ function validateProject(data, isUpdate = false) {
         }
 
         if (data.name.trim().length > 100) {
-            throw new Error("Project name is too long.");
+            throw new Error("Project name cannot exceed 100 characters.");
         }
 
         project.name = data.name.trim();
@@ -63,49 +63,61 @@ function validateProject(data, isUpdate = false) {
 // Get All Projects
 // =====================================
 
-const getAllProjects = () => {
-    return projectModel.getAllProjects();
-};
+async function getAllProjects() {
+
+    return await projectModel.getAllProjects();
+
+}
 
 // =====================================
 // Get Project By ID
 // =====================================
 
-const getProjectById = (id) => {
-    return projectModel.getProjectById(id);
-};
+async function getProjectById(id) {
+
+    return await projectModel.getProjectById(id);
+
+}
 
 // =====================================
 // Create Project
 // =====================================
 
-const createProject = (projectData) => {
+async function createProject(projectData) {
 
     const project = validateProject(projectData);
 
-    return projectModel.createProject(project);
+    return await projectModel.createProject(project);
 
-};
+}
 
 // =====================================
 // Update Project
 // =====================================
 
-const updateProject = (id, projectData) => {
+async function updateProject(id, projectData) {
 
-    const project = validateProject(projectData, true);
+    const project = validateProject(
+        projectData,
+        true
+    );
 
-    return projectModel.updateProject(id, project);
+    return await projectModel.updateProject(
+        id,
+        project
+    );
 
-};
+}
 
 // =====================================
 // Delete Project
 // =====================================
 
-const deleteProject = (id) => {
-    return projectModel.deleteProject(id);
-};
+async function deleteProject(id) {
+
+    return await projectModel.deleteProject(id);
+
+}
 
 module.exports = {
     getAllProjects,

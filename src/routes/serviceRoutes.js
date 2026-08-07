@@ -7,6 +7,7 @@ const serviceController = require("../controllers/serviceController");
 const authenticate = require("../middleware/authMiddleware");
 const adminOnly = require("../middleware/adminMiddleware");
 const validate = require("../middleware/validationMiddleware");
+
 const validateService = require("../validators/serviceValidator");
 
 /**
@@ -16,6 +17,10 @@ const validateService = require("../validators/serviceValidator");
  *     description: Service management
  */
 
+// =====================================
+// Public Routes
+// =====================================
+
 /**
  * @swagger
  * /services:
@@ -24,7 +29,7 @@ const validateService = require("../validators/serviceValidator");
  *     tags: [Services]
  *     responses:
  *       200:
- *         description: List of services
+ *         description: Services retrieved successfully
  */
 router.get(
     "/",
@@ -45,7 +50,7 @@ router.get(
  *           type: integer
  *     responses:
  *       200:
- *         description: Service found
+ *         description: Service retrieved successfully
  *       404:
  *         description: Service not found
  */
@@ -53,6 +58,10 @@ router.get(
     "/:id",
     serviceController.getService
 );
+
+// =====================================
+// Protected Routes
+// =====================================
 
 /**
  * @swagger
@@ -71,7 +80,7 @@ router.get(
  *             description: Enterprise AI consulting and architecture services.
  *     responses:
  *       201:
- *         description: Service created
+ *         description: Service created successfully
  *       400:
  *         description: Validation error
  */

@@ -26,20 +26,20 @@ paths:
 
                 email:
                   type: string
+                  format: email
                   example: atlas@example.com
 
                 password:
                   type: string
+                  format: password
                   example: atlas123
 
       responses:
 
         "200":
-
           description: Login successful
 
         "401":
-
           description: Invalid credentials
 
   /auth/register:
@@ -58,8 +58,12 @@ paths:
           application/json:
 
             schema:
-
               type: object
+
+              required:
+                - fullName
+                - email
+                - password
 
               properties:
 
@@ -69,14 +73,21 @@ paths:
 
                 email:
                   type: string
+                  format: email
                   example: atlas@example.com
 
                 password:
                   type: string
+                  format: password
                   example: atlas123
 
       responses:
 
         "201":
+          description: User registered successfully
 
-          description: User registered
+        "400":
+          description: Validation error
+
+        "409":
+          description: Email already exists

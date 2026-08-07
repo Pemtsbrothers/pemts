@@ -9,7 +9,11 @@ function getAllProjects() {
     return new Promise((resolve, reject) => {
 
         db.all(
-            "SELECT * FROM projects ORDER BY id DESC",
+            `
+            SELECT *
+            FROM projects
+            ORDER BY id DESC
+            `,
             [],
             (err, rows) => {
 
@@ -35,7 +39,11 @@ function getProjectById(id) {
     return new Promise((resolve, reject) => {
 
         db.get(
-            "SELECT * FROM projects WHERE id = ?",
+            `
+            SELECT *
+            FROM projects
+            WHERE id = ?
+            `,
             [id],
             (err, row) => {
 
@@ -60,14 +68,16 @@ function createProject(project) {
 
     return new Promise((resolve, reject) => {
 
-        const sql = `
-            INSERT INTO projects
-            (name, category, status, description)
-            VALUES (?, ?, ?, ?)
-        `;
-
         db.run(
-            sql,
+            `
+            INSERT INTO projects (
+                name,
+                category,
+                status,
+                description
+            )
+            VALUES (?, ?, ?, ?)
+            `,
             [
                 project.name,
                 project.category,
@@ -100,7 +110,8 @@ function updateProject(id, project) {
 
     return new Promise((resolve, reject) => {
 
-        const sql = `
+        db.run(
+            `
             UPDATE projects
             SET
                 name = ?,
@@ -108,10 +119,7 @@ function updateProject(id, project) {
                 status = ?,
                 description = ?
             WHERE id = ?
-        `;
-
-        db.run(
-            sql,
+            `,
             [
                 project.name,
                 project.category,
@@ -150,7 +158,10 @@ function deleteProject(id) {
     return new Promise((resolve, reject) => {
 
         db.run(
-            "DELETE FROM projects WHERE id = ?",
+            `
+            DELETE FROM projects
+            WHERE id = ?
+            `,
             [id],
             function (err) {
 
@@ -183,7 +194,9 @@ function countProjects() {
             [],
             (err, row) => {
 
-                if (err) return reject(err);
+                if (err) {
+                    return reject(err);
+                }
 
                 resolve(row.total);
 
@@ -195,9 +208,9 @@ function countProjects() {
 }
 
 module.exports = {
-    createProject,
     getAllProjects,
     getProjectById,
+    createProject,
     updateProject,
     deleteProject,
     countProjects

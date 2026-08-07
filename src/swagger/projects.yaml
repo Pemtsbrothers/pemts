@@ -1,1 +1,178 @@
 openapi: 3.0.0
+
+paths:
+
+  /projects:
+
+    get:
+      summary: Get all projects
+      tags:
+        - Projects
+
+      responses:
+        "200":
+          description: Projects retrieved successfully
+
+    post:
+      summary: Create a new project
+      tags:
+        - Projects
+
+      security:
+        - bearerAuth: []
+
+      requestBody:
+        required: true
+
+        content:
+          application/json:
+
+            schema:
+              type: object
+
+              required:
+                - name
+                - category
+                - status
+                - description
+
+              properties:
+
+                name:
+                  type: string
+                  example: Samuel AI
+
+                category:
+                  type: string
+                  example: Artificial Intelligence
+
+                status:
+                  type: string
+                  example: Planning
+
+                description:
+                  type: string
+                  example: PEMTS intelligent orchestration platform.
+
+      responses:
+
+        "201":
+          description: Project created successfully
+
+        "400":
+          description: Validation error
+
+        "401":
+          description: Unauthorized
+
+
+  /projects/{id}:
+
+    get:
+      summary: Get project by ID
+
+      tags:
+        - Projects
+
+      parameters:
+
+        - in: path
+
+          name: id
+
+          required: true
+
+          schema:
+            type: integer
+
+      responses:
+
+        "200":
+          description: Project retrieved successfully
+
+        "404":
+          description: Project not found
+
+
+    put:
+      summary: Update project
+
+      tags:
+        - Projects
+
+      security:
+        - bearerAuth: []
+
+      parameters:
+
+        - in: path
+
+          name: id
+
+          required: true
+
+          schema:
+            type: integer
+
+      requestBody:
+
+        required: true
+
+        content:
+
+          application/json:
+
+            schema:
+
+              type: object
+
+              properties:
+
+                name:
+                  type: string
+
+                category:
+                  type: string
+
+                status:
+                  type: string
+
+                description:
+                  type: string
+
+      responses:
+
+        "200":
+          description: Project updated successfully
+
+        "404":
+          description: Project not found
+
+
+    delete:
+      summary: Delete project
+
+      tags:
+        - Projects
+
+      security:
+        - bearerAuth: []
+
+      parameters:
+
+        - in: path
+
+          name: id
+
+          required: true
+
+          schema:
+            type: integer
+
+      responses:
+
+        "200":
+          description: Project deleted successfully
+
+        "404":
+          description: Project not found

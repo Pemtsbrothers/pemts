@@ -10,8 +10,12 @@ const authenticate = require("../middleware/authMiddleware");
  * @swagger
  * tags:
  *   - name: Dashboard
- *     description: Dashboard statistics
+ *     description: Dashboard statistics and system overview
  */
+
+// =====================================
+// Protected Routes
+// =====================================
 
 /**
  * @swagger
@@ -23,7 +27,7 @@ const authenticate = require("../middleware/authMiddleware");
  *       - bearerAuth: []
  *     responses:
  *       200:
- *         description: Dashboard statistics
+ *         description: Dashboard statistics retrieved successfully
  *       401:
  *         description: Unauthorized
  */

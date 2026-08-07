@@ -8,27 +8,33 @@ const adminOnly = require("../middleware/adminMiddleware");
 const userController = require("../controllers/userController");
 const validateUserUpdate = require("../validators/userValidator");
 
+/**
+ * @swagger
+ * tags:
+ *   - name: Users
+ *     description: User management endpoints
+ */
+
 // =====================================
 // Logged-in User
 // =====================================
 
-router.get(
-    "/me",
-    /**
+/**
  * @swagger
  * /users/me:
  *   get:
  *     summary: Get logged-in user profile
- *     tags:
- *       - Users
+ *     tags: [Users]
  *     security:
  *       - bearerAuth: []
  *     responses:
  *       200:
- *         description: User profile returned successfully
+ *         description: Profile retrieved successfully
  *       401:
  *         description: Unauthorized
  */
+router.get(
+    "/me",
     authenticate,
     userController.profile
 );
@@ -37,37 +43,35 @@ router.get(
 // Admin Routes
 // =====================================
 
-// Get all users
-router.get(
-    "/",
-    /**
+/**
  * @swagger
  * /users:
  *   get:
  *     summary: Get all users
- *     tags:
- *       - Users
+ *     tags: [Users]
  *     security:
  *       - bearerAuth: []
  *     responses:
  *       200:
- *         description: List of users
+ *         description: Users retrieved successfully
+ *       401:
+ *         description: Unauthorized
+ *       403:
+ *         description: Forbidden
  */
+router.get(
+    "/",
     authenticate,
     adminOnly,
     userController.getUsers
 );
 
-// Get one user
-router.get(
-    "/:id",
-    /**
+/**
  * @swagger
  * /users/{id}:
  *   get:
  *     summary: Get user by ID
- *     tags:
- *       - Users
+ *     tags: [Users]
  *     security:
  *       - bearerAuth: []
  *     parameters:
@@ -78,24 +82,23 @@ router.get(
  *           type: integer
  *     responses:
  *       200:
- *         description: User found
+ *         description: User retrieved successfully
  *       404:
  *         description: User not found
  */
+router.get(
+    "/:id",
     authenticate,
     adminOnly,
     userController.getUser
 );
 
-// Update user
-router.put(
-    /**
+/**
  * @swagger
  * /users/{id}:
  *   put:
- *     summary: Update a user
- *     tags:
- *       - Users
+ *     summary: Update user
+ *     tags: [Users]
  *     security:
  *       - bearerAuth: []
  *     parameters:
@@ -113,8 +116,13 @@ router.put(
  *             role: admin
  *     responses:
  *       200:
- *         description: User updated
+ *         description: User updated successfully
+ *       400:
+ *         description: Validation error
+ *       404:
+ *         description: User not found
  */
+router.put(
     "/:id",
     authenticate,
     adminOnly,
@@ -122,15 +130,12 @@ router.put(
     userController.updateUser
 );
 
-// Delete user
-router.delete(
-    /**
+/**
  * @swagger
  * /users/{id}:
  *   delete:
- *     summary: Delete a user
- *     tags:
- *       - Users
+ *     summary: Delete user
+ *     tags: [Users]
  *     security:
  *       - bearerAuth: []
  *     parameters:
@@ -141,8 +146,11 @@ router.delete(
  *           type: integer
  *     responses:
  *       200:
- *         description: User deleted
+ *         description: User deleted successfully
+ *       404:
+ *         description: User not found
  */
+router.delete(
     "/:id",
     authenticate,
     adminOnly,
@@ -150,7 +158,7 @@ router.delete(
 );
 
 // =====================================
-// Admin Test
+// Admin Test Route
 // =====================================
 
 router.get(
@@ -158,13 +166,14 @@ router.get(
     authenticate,
     adminOnly,
     (req, res) => {
-
         res.json({
             success: true,
             message: "Welcome, Admin!",
-            user: req.user
+            data: req.user,
+            meta: {
+                timestamp: new Date().toISOString()
+            }
         });
-
     }
 );
 

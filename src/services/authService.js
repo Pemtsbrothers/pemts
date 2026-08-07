@@ -4,13 +4,11 @@ const userModel = require("../models/userModel");
 const { generateToken } = require("../utils/jwt");
 const { validateRegistration } = require("../utils/validator");
 
-// ==============================
+// =====================================
 // Register User
-// ==============================
+// =====================================
 
 async function registerUser(data) {
-
-    const { fullName, email, password } = data;
 
     const validation = validateRegistration(data);
 
@@ -18,11 +16,22 @@ async function registerUser(data) {
         throw new Error(validation.message);
     }
 
+    const {
+        fullName,
+        email,
+        password
+    } = data;
+
     const existingUser = await userModel.findUserByEmail(email);
 
     if (existingUser) {
-        throw new Error("Email already exists.");
-    }
+
+    const error = new Error("Email already exists.");
+    error.statusCode = 409;
+
+    throw error;
+
+}
 
     const hashedPassword = await bcrypt.hash(password, 10);
 
@@ -39,19 +48,25 @@ async function registerUser(data) {
     });
 
     return {
-        ...user,
+        id: user.id,
+        fullName: user.fullName,
+        email: user.email,
+        role: user.role,
         token
     };
 
 }
 
-// ==============================
+// =====================================
 // Login User
-// ==============================
+// =====================================
 
 async function loginUser(data) {
 
-    const { email, password } = data;
+    const {
+        email,
+        password
+    } = data;
 
     if (!email || !password) {
         throw new Error("Email and password are required.");

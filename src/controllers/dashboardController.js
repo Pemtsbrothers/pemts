@@ -9,9 +9,13 @@ const getDashboard = asyncHandler(async (req, res) => {
 
     const stats = await dashboardService.getDashboardStats();
 
-    res.json({
+    res.status(200).json({
         success: true,
-        data: stats
+        message: "Dashboard statistics retrieved successfully.",
+        data: stats,
+        meta: {
+            timestamp: new Date().toISOString()
+        }
     });
 
 });

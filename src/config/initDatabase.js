@@ -1,74 +1,99 @@
 const db = require("./database");
 
+// =====================================
+// Database Initialization
+// =====================================
+
 console.log("🚀 Initializing database...");
 
-// USERS TABLE
+// =====================================
+// Users Table
+// =====================================
+
 db.run(
-`
-CREATE TABLE IF NOT EXISTS users (
-    id INTEGER PRIMARY KEY AUTOINCREMENT,
-    fullName TEXT NOT NULL,
-    email TEXT UNIQUE NOT NULL,
-    password TEXT NOT NULL,
-    role TEXT DEFAULT 'user',
-    createdAt DATETIME DEFAULT CURRENT_TIMESTAMP
-);
-`,
-(err) => {
+    `
+    CREATE TABLE IF NOT EXISTS users (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        fullName TEXT NOT NULL,
+        email TEXT UNIQUE NOT NULL,  
+        password TEXT NOT NULL,
+        role TEXT DEFAULT 'user',
+        createdAt DATETIME DEFAULT CURRENT_TIMESTAMP
+    );
+    `,
+    (err) => {
 
-    if (err) {
-        console.error("❌ Users table error:");
-        console.error(err);
-    } else {
-        console.log("✅ Users table ready.");
+        if (err) {
+
+            console.error("❌ Users table error.");
+            console.error(err);
+
+        } else {
+
+            console.log("✅ Users table ready.");
+
+        }
+
     }
-
-}
 );
 
-// PROJECTS TABLE
+// =====================================
+// Projects Table
+// =====================================
+
 db.run(
-`
-CREATE TABLE IF NOT EXISTS projects (
-    id INTEGER PRIMARY KEY AUTOINCREMENT,
-    name TEXT NOT NULL,
-    category TEXT,
-    status TEXT,
-    description TEXT
-);
-`,
-(err) => {
+    `
+    CREATE TABLE IF NOT EXISTS projects (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        name TEXT NOT NULL,
+        category TEXT,
+        status TEXT,
+        description TEXT
+    );
+    `,
+    (err) => {
 
-    if (err) {
-        console.error("❌ Projects table error:");
-        console.error(err);
-    } else {
-        console.log("✅ Projects table ready.");
+        if (err) {
+
+            console.error("❌ Projects table error.");
+            console.error(err);
+
+        } else {
+
+            console.log("✅ Projects table ready.");
+
+        }
+
     }
-
-}
 );
 
-// SERVICES TABLE
+// =====================================
+// Services Table
+// =====================================
+
 db.run(
-`
-CREATE TABLE IF NOT EXISTS services (
-    id INTEGER PRIMARY KEY AUTOINCREMENT,
-    name TEXT NOT NULL,
-    category TEXT,
-    description TEXT
-);
-`,
-(err) => {
+    `
+    CREATE TABLE IF NOT EXISTS services (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        name TEXT NOT NULL,
+        category TEXT,
+        description TEXT
+    );
+    `,
+    (err) => {
 
-    if (err) {
-        console.error("❌ Services table error:");
-        console.error(err);
-    } else {
-        console.log("✅ Services table ready.");
+        if (err) {
+
+            console.error("❌ Services table error.");
+            console.error(err);
+
+        } else {
+
+            console.log("✅ Services table ready.");
+
+        }
+
     }
-
-}
 );
 
-console.log("🏁 Database initialization finished.");
+console.log("🏁 Database initialization completed.");

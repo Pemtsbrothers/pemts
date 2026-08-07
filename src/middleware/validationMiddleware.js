@@ -18,7 +18,11 @@ function validate(requiredFields = []) {
 
                 return res.status(400).json({
                     success: false,
-                    message: `${field} is required.`
+                    message: `${field} is required.`,
+                    data: null,
+                    meta: {
+                        timestamp: new Date().toISOString()
+                    }
                 });
 
             }

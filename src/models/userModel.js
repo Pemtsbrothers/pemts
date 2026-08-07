@@ -1,15 +1,29 @@
 const db = require("../config/database");
 
+// =====================================
+// Create User
+// =====================================
+
 function createUser(fullName, email, password, role = "user") {
+
     return new Promise((resolve, reject) => {
 
         db.run(
-            `INSERT INTO users (fullName, email, password, role)
-             VALUES (?, ?, ?, ?)`,
+            `
+            INSERT INTO users (
+                fullName,
+                email,
+                password,
+                role
+            )
+            VALUES (?, ?, ?, ?)
+            `,
             [fullName, email, password, role],
             function (err) {
 
-                if (err) return reject(err);
+                if (err) {
+                    return reject(err);
+                }
 
                 resolve({
                     id: this.lastID,
@@ -22,17 +36,29 @@ function createUser(fullName, email, password, role = "user") {
         );
 
     });
+
 }
 
+// =====================================
+// Find User By Email
+// =====================================
+
 function findUserByEmail(email) {
+
     return new Promise((resolve, reject) => {
 
         db.get(
-            "SELECT * FROM users WHERE email = ?",
+            `
+            SELECT *
+            FROM users
+            WHERE email = ?
+            `,
             [email],
             (err, row) => {
 
-                if (err) return reject(err);
+                if (err) {
+                    return reject(err);
+                }
 
                 resolve(row);
 
@@ -40,24 +66,34 @@ function findUserByEmail(email) {
         );
 
     });
+
 }
 
+// =====================================
+// Find User By ID
+// =====================================
+
 function findUserById(id) {
+
     return new Promise((resolve, reject) => {
 
         db.get(
-            `SELECT
+            `
+            SELECT
                 id,
                 fullName,
                 email,
                 role,
                 createdAt
-             FROM users
-             WHERE id = ?`,
+            FROM users
+            WHERE id = ?
+            `,
             [id],
             (err, row) => {
 
-                if (err) return reject(err);
+                if (err) {
+                    return reject(err);
+                }
 
                 resolve(row);
 
@@ -65,6 +101,7 @@ function findUserById(id) {
         );
 
     });
+
 }
 
 // =====================================
@@ -83,7 +120,9 @@ function countUsers() {
             [],
             (err, row) => {
 
-                if (err) return reject(err);
+                if (err) {
+                    return reject(err);
+                }
 
                 resolve(row.total);
 
@@ -116,7 +155,9 @@ function getAllUsers() {
             [],
             (err, rows) => {
 
-                if (err) return reject(err);
+                if (err) {
+                    return reject(err);
+                }
 
                 resolve(rows);
 
@@ -138,13 +179,17 @@ function updateUser(id, fullName, role) {
         db.run(
             `
             UPDATE users
-            SET fullName = ?, role = ?
+            SET
+                fullName = ?,
+                role = ?
             WHERE id = ?
             `,
             [fullName, role, id],
             function (err) {
 
-                if (err) return reject(err);
+                if (err) {
+                    return reject(err);
+                }
 
                 resolve(this.changes);
 
@@ -171,7 +216,9 @@ function deleteUser(id) {
             [id],
             function (err) {
 
-                if (err) return reject(err);
+                if (err) {
+                    return reject(err);
+                }
 
                 resolve(this.changes);
 
@@ -186,8 +233,8 @@ module.exports = {
     createUser,
     findUserByEmail,
     findUserById,
+    countUsers,
     getAllUsers,
     updateUser,
-    deleteUser,
-    countUsers
+    deleteUser
 };

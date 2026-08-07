@@ -1,5 +1,7 @@
+const { errorResponse } = require("../utils/apiResponse");
+
 // =====================================
-// Project Validator
+// Allowed Project Statuses
 // =====================================
 
 const allowedStatus = [
@@ -8,6 +10,10 @@ const allowedStatus = [
     "Completed",
     "Archived"
 ];
+
+// =====================================
+// Project Validator
+// =====================================
 
 function validateProject(req, res, next) {
 
@@ -20,36 +26,38 @@ function validateProject(req, res, next) {
 
     // Name
     if (!name || name.trim().length < 3) {
-        return res.status(400).json({
-            success: false,
-            message: "Project name must be at least 3 characters."
-        });
+        return errorResponse(
+            res,
+            "Project name must be at least 3 characters.",
+            400
+        );
     }
 
     // Category
     if (!category || category.trim().length === 0) {
-        return res.status(400).json({
-            success: false,
-            message: "Project category is required."
-        });
+        return errorResponse(
+            res,
+            "Project category is required.",
+            400
+        );
     }
 
     // Status
     if (!allowedStatus.includes(status)) {
-        return res.status(400).json({
-            success: false,
-            message:
-                "Status must be one of: Planning, In Progress, Completed, Archived"
-        });
+        return errorResponse(
+            res,
+            "Status must be one of: Planning, In Progress, Completed, Archived.",
+            400
+        );
     }
 
     // Description
     if (!description || description.trim().length < 10) {
-        return res.status(400).json({
-            success: false,
-            message:
-                "Description must be at least 10 characters."
-        });
+        return errorResponse(
+            res,
+            "Description must be at least 10 characters.",
+            400
+        );
     }
 
     next();

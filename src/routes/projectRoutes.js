@@ -9,26 +9,26 @@ const adminOnly = require("../middleware/adminMiddleware");
 const validate = require("../middleware/validationMiddleware");
 const validateProject = require("../validators/projectValidator");
 
+/**
+ * @swagger
+ * tags:
+ *   - name: Projects
+ *     description: Project management endpoints
+ */
+
 // =====================================
 // Public Routes
 // =====================================
 
 /**
  * @swagger
- * tags:
- *   - name: Projects
- *     description: Project management
- */
-
-/**
- * @swagger
  * /projects:
  *   get:
- *     summary: Get all projects
+ *     summary: Retrieve all projects
  *     tags: [Projects]
  *     responses:
  *       200:
- *         description: List of projects
+ *         description: Projects retrieved successfully
  */
 router.get(
     "/",
@@ -39,7 +39,7 @@ router.get(
  * @swagger
  * /projects/{id}:
  *   get:
- *     summary: Get project by ID
+ *     summary: Retrieve a project by ID
  *     tags: [Projects]
  *     parameters:
  *       - in: path
@@ -49,7 +49,7 @@ router.get(
  *           type: integer
  *     responses:
  *       200:
- *         description: Project found
+ *         description: Project retrieved successfully
  *       404:
  *         description: Project not found
  */
@@ -59,7 +59,7 @@ router.get(
 );
 
 // =====================================
-// Protected Routes
+// Protected Admin Routes
 // =====================================
 
 /**
@@ -83,14 +83,18 @@ router.get(
  *       201:
  *         description: Project created successfully
  *       400:
- *         description: Validation error
+ *         description: Validation failed
+ *       401:
+ *         description: Unauthorized
+ *       403:
+ *         description: Forbidden
  */
 router.post(
     "/",
     authenticate,
     adminOnly,
-    validate,
     validateProject,
+    validate,
     projectController.createProject
 );
 
@@ -98,7 +102,7 @@ router.post(
  * @swagger
  * /projects/{id}:
  *   put:
- *     summary: Update a project
+ *     summary: Update an existing project
  *     tags: [Projects]
  *     security:
  *       - bearerAuth: []
@@ -120,6 +124,12 @@ router.post(
  *     responses:
  *       200:
  *         description: Project updated successfully
+ *       400:
+ *         description: Validation failed
+ *       401:
+ *         description: Unauthorized
+ *       403:
+ *         description: Forbidden
  *       404:
  *         description: Project not found
  */
@@ -127,8 +137,8 @@ router.put(
     "/:id",
     authenticate,
     adminOnly,
-    validate,
     validateProject,
+    validate,
     projectController.updateProject
 );
 
@@ -149,6 +159,10 @@ router.put(
  *     responses:
  *       200:
  *         description: Project deleted successfully
+ *       401:
+ *         description: Unauthorized
+ *       403:
+ *         description: Forbidden
  *       404:
  *         description: Project not found
  */

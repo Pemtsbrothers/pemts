@@ -1,8 +1,8 @@
 const serviceModel = require("../models/serviceModel");
 
-// ==============================
+// =====================================
 // Get All Services
-// ==============================
+// =====================================
 
 async function getServices() {
 
@@ -10,9 +10,9 @@ async function getServices() {
 
 }
 
-// ==============================
-// Get One Service
-// ==============================
+// =====================================
+// Get Service By ID
+// =====================================
 
 async function getService(id) {
 
@@ -26,31 +26,34 @@ async function getService(id) {
 
 }
 
-// ==============================
+// =====================================
 // Create Service
-// ==============================
+// =====================================
 
 async function createService(data) {
 
-    const { name, description } = data;
+    const {
+        name,
+        description
+    } = data;
 
-    if (!name || !description) {
-        throw new Error("Name and description are required.");
+    if (!name || !name.trim()) {
+        throw new Error("Service name is required.");
+    }
+
+    if (!description || !description.trim()) {
+        throw new Error("Service description is required.");
     }
 
     return await serviceModel.createService(
-        name,
-        description
+        name.trim(),
+        description.trim()
     );
 
 }
 
 module.exports = {
-
     getServices,
-
     getService,
-
     createService
-
 };

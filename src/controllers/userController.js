@@ -1,6 +1,11 @@
 const userService = require("../services/userService");
 const asyncHandler = require("../utils/asyncHandler");
 
+const {
+    successResponse,
+    errorResponse
+} = require("../utils/apiResponse");
+
 // =====================================
 // My Profile
 // =====================================
@@ -9,10 +14,11 @@ const profile = asyncHandler(async (req, res) => {
 
     const user = await userService.getUser(req.user.id);
 
-    res.json({
-        success: true,
-        data: user
-    });
+    return successResponse(
+        res,
+        user,
+        "Profile retrieved successfully."
+    );
 
 });
 
@@ -24,10 +30,11 @@ const getUsers = asyncHandler(async (req, res) => {
 
     const users = await userService.getUsers();
 
-    res.json({
-        success: true,
-        data: users
-    });
+    return successResponse(
+        res,
+        users,
+        "Users retrieved successfully."
+    );
 
 });
 
@@ -39,10 +46,11 @@ const getUser = asyncHandler(async (req, res) => {
 
     const user = await userService.getUser(req.params.id);
 
-    res.json({
-        success: true,
-        data: user
-    });
+    return successResponse(
+        res,
+        user,
+        "User retrieved successfully."
+    );
 
 });
 
@@ -57,11 +65,11 @@ const updateUser = asyncHandler(async (req, res) => {
         req.body
     );
 
-    res.json({
-        success: true,
-        message: "User updated successfully.",
-        data: user
-    });
+    return successResponse(
+        res,
+        user,
+        "User updated successfully."
+    );
 
 });
 
@@ -73,10 +81,11 @@ const deleteUser = asyncHandler(async (req, res) => {
 
     await userService.deleteUser(req.params.id);
 
-    res.json({
-        success: true,
-        message: "User deleted successfully."
-    });
+    return successResponse(
+        res,
+        null,
+        "User deleted successfully."
+    );
 
 });
 

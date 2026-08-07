@@ -1,5 +1,4 @@
 const serviceService = require("../services/serviceService");
-
 const asyncHandler = require("../utils/asyncHandler");
 
 // =====================================
@@ -10,9 +9,13 @@ const getAllServices = asyncHandler(async (req, res) => {
 
     const services = await serviceService.getServices();
 
-    res.json({
+    res.status(200).json({
         success: true,
-        data: services
+        message: "Services retrieved successfully.",
+        data: services,
+        meta: {
+            timestamp: new Date().toISOString()
+        }
     });
 
 });
@@ -27,9 +30,13 @@ const getService = asyncHandler(async (req, res) => {
         req.params.id
     );
 
-    res.json({
+    res.status(200).json({
         success: true,
-        data: service
+        message: "Service retrieved successfully.",
+        data: service,
+        meta: {
+            timestamp: new Date().toISOString()
+        }
     });
 
 });
@@ -47,17 +54,16 @@ const createService = asyncHandler(async (req, res) => {
     res.status(201).json({
         success: true,
         message: "Service created successfully.",
-        data: service
+        data: service,
+        meta: {
+            timestamp: new Date().toISOString()
+        }
     });
 
 });
 
 module.exports = {
-
     getAllServices,
-
     getService,
-
     createService
-
 };

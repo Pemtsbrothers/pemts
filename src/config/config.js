@@ -1,5 +1,9 @@
 const packageJson = require("../../package.json");
 
+// =====================================
+// Application Configuration
+// =====================================
+
 module.exports = {
     appName: "PEMTS Platform",
     version: packageJson.version,

@@ -1,12 +1,12 @@
-const swaggerUi = require("swagger-ui-express");
-const swaggerSpec = require("./docs/swagger");
-
 const express = require("express");
 const path = require("path");
 
 const helmet = require("helmet");
 const cors = require("cors");
 const rateLimit = require("express-rate-limit");
+
+const swaggerUi = require("swagger-ui-express");
+const swaggerSpec = require("./docs/swagger");
 
 const apiRoutes = require("./routes/api");
 const v1Routes = require("./routes");
@@ -15,59 +15,56 @@ const errorHandler = require("./middleware/errorMiddleware");
 
 const app = express();
 
-// ==========================================
+// =====================================
 // Security Middleware
-// ==========================================
+// =====================================
 
-// Secure HTTP headers
 app.use(helmet());
 
-// Enable Cross-Origin Resource Sharing
 app.use(cors());
 
-// Rate Limiter
-const limiter = rateLimit({
-    windowMs: 15 * 60 * 1000, // 15 minutes
-    limit: 100,               // Maximum requests per IP
-    standardHeaders: true,
-    legacyHeaders: false,
-    message: {
-        success: false,
-        message: "Too many requests. Please try again later."
-    }
-});
+app.use(
+    rateLimit({
+        windowMs: 15 * 60 * 1000,
+        limit: 100,
+        standardHeaders: true,
+        legacyHeaders: false,
+        message: {
+            success: false,
+            message: "Too many requests. Please try again later.",
+            data: null,
+            meta: {
+                timestamp: new Date().toISOString()
+            }
+        }
+    })
+);
 
-app.use(limiter);
+// =====================================
+// Request Parsers
+// =====================================
 
-// Parse JSON
 app.use(express.json());
 
-// Parse URL Encoded Forms
-app.use(express.urlencoded({
-    extended: true
-}));
+app.use(
+    express.urlencoded({
+        extended: true
+    })
+);
 
-// ==========================================
+// =====================================
 // Static Website
-// ==========================================
+// =====================================
 
-app.use(express.static(path.join(__dirname, "../public")));
+app.use(
+    express.static(
+        path.join(__dirname, "../public")
+    )
+);
 
-// ==========================================
-// Legacy API
-// ==========================================
-
-app.use("/api", apiRoutes);
-
-// ==========================================
-// API Version 1
-// ==========================================
-
-app.use("/api/v1", v1Routes);
-
-// ==========================================
+// =====================================
 // Swagger Documentation
-// ==========================================
+// =====================================
 
 app.use(
     "/api-docs",
@@ -75,28 +72,50 @@ app.use(
     swaggerUi.setup(swaggerSpec)
 );
 
-// ==========================================
-// Root Route
-// ==========================================
+// =====================================
+// Legacy API
+// =====================================
+
+app.use("/api", apiRoutes);
+
+// =====================================
+// API v1
+// =====================================
+
+app.use("/api/v1", v1Routes);
+
+// =====================================
+// Root
+// =====================================
 
 app.get("/", (req, res) => {
-    res.sendFile(path.join(__dirname, "../public/index.html"));
+
+    res.sendFile(
+        path.join(__dirname, "../public/index.html")
+    );
+
 });
 
-// ==========================================
+// =====================================
 // 404 Handler
-// ==========================================
+// =====================================
 
 app.use((req, res) => {
+
     res.status(404).json({
         success: false,
-        message: "Route not found."
+        message: "Route not found.",
+        data: null,
+        meta: {
+            timestamp: new Date().toISOString()
+        }
     });
+
 });
 
-// ==========================================
+// =====================================
 // Global Error Handler
-// ==========================================
+// =====================================
 
 app.use(errorHandler);
 
