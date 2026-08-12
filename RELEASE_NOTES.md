@@ -1,8 +1,8 @@
-# PEMTS Atlas v0.6.1
+# PEMTS Atlas v0.6.3
 
 ## Overview
 
-Atlas v0.6.1 establishes the backend foundation of the PEMTS Platform.
+Atlas v0.6.3 establishes the backend foundation of the PEMTS Platform.
 
 ## Highlights
 

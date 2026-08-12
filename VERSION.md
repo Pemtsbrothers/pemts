@@ -2,7 +2,7 @@
 
 ## Current Release
 
-**Atlas v0.6.1**
+**Atlas v0.6.3**
 
 ## Status
 

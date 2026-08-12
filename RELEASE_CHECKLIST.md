@@ -1,4 +1,4 @@
-# PEMTS Atlas v0.6.1 Release Checklist
+# PEMTS Atlas v0.6.3 Release Checklist
 
 ## Backend
 

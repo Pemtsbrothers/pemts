@@ -1,6 +1,6 @@
 {
   "name": "pemts",
-  "version": "0.6.1",
+  "version": "0.6.3",
   "description": "Official backend platform for PEMTS Atlas.",
   "main": "src/server.js",
   "type": "commonjs",

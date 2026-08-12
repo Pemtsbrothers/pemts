@@ -6,7 +6,7 @@ const options = {
 
         info: {
             title: "PEMTS Platform API",
-            version: "0.6.1",
+            version: "0.6.3",
             description: "Official REST API for the PEMTS Platform"
         },
 
