@@ -45,6 +45,61 @@ paths:
           description: Unauthorized
 
 
+    patch:
+
+      summary: Update logged-in user profile
+
+      tags:
+        - Users
+
+      security:
+        - bearerAuth: []
+
+      requestBody:
+
+        required: true
+
+        content:
+
+          application/json:
+
+            schema:
+
+              type: object
+
+              properties:
+
+                displayName:
+                  type: string
+                  example: Peter Talabi
+
+                username:
+                  type: string
+                  example: peter_talabi
+
+                avatar:
+                  type: string
+                  example: https://example.com/avatar.jpg
+
+                bio:
+                  type: string
+                  example: Building PEMTS with purpose.
+
+      responses:
+
+        "200":
+          description: Profile updated successfully
+
+        "400":
+          description: Validation error
+
+        "401":
+          description: Unauthorized
+
+        "404":
+          description: User not found
+
+
   /users/{id}:
 
     get:

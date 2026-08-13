@@ -1,17 +1,24 @@
-# PEMTS Atlas v0.6.3
+# PEMTS Atlas v0.7.0
 
-## Overview
+## Identity & Experience
 
-Atlas v0.6.3 establishes the backend foundation of the PEMTS Platform.
+Atlas v0.7.0 introduces the first user identity and profile foundation for the PEMTS Platform.
 
 ## Highlights
 
-- JWT Authentication
-- Role-Based Authorization
-- SQLite Database
-- Swagger Documentation
-- Standardized API Responses
-- Developer CLI Utilities
+- User Profile foundation
+- Display Name
+- Username
+- Avatar
+- Bio
+- `GET /users/me`
+- `PATCH /users/me`
+- SQLite profile migration
+- Migration tracking through `schema_migrations`
+- Improved profile validation
+- Improved user account validation
+- Swagger documentation for profile management
+- Database migration CLI
 
 ## Developer Commands
 
@@ -20,15 +27,4 @@ npm run users:list
 npm run users:admin -- email
 npm run users:role -- email role
 npm run users:delete -- email
-```
-
-## Improvements
-
-- Improved validation
-- Global error handling
-- Consistent HTTP status codes
-- Better developer tooling
-
-## Next Release
-
-Atlas v0.7.0 — Identity & Experience
+npm run db:migrate

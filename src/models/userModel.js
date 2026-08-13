@@ -84,6 +84,10 @@ function findUserById(id) {
                 fullName,
                 email,
                 role,
+                displayName,
+                username,
+                avatar,
+                bio,
                 createdAt
             FROM users
             WHERE id = ?
@@ -148,6 +152,10 @@ function getAllUsers() {
                 fullName,
                 email,
                 role,
+                displayName,
+                username,
+                avatar,
+                bio,
                 createdAt
             FROM users
             ORDER BY id DESC
@@ -169,7 +177,7 @@ function getAllUsers() {
 }
 
 // =====================================
-// Update User
+// Update User Account
 // =====================================
 
 function updateUser(id, fullName, role) {
@@ -185,6 +193,52 @@ function updateUser(id, fullName, role) {
             WHERE id = ?
             `,
             [fullName, role, id],
+            function (err) {
+
+                if (err) {
+                    return reject(err);
+                }
+
+                resolve(this.changes);
+
+            }
+        );
+
+    });
+
+}
+
+// =====================================
+// Update User Profile
+// =====================================
+
+function updateUserProfile(
+    id,
+    displayName,
+    username,
+    avatar,
+    bio
+) {
+
+    return new Promise((resolve, reject) => {
+
+        db.run(
+            `
+            UPDATE users
+            SET
+                displayName = ?,
+                username = ?,
+                avatar = ?,
+                bio = ?
+            WHERE id = ?
+            `,
+            [
+                displayName,
+                username,
+                avatar,
+                bio,
+                id
+            ],
             function (err) {
 
                 if (err) {
@@ -229,6 +283,10 @@ function deleteUser(id) {
 
 }
 
+// =====================================
+// Exports
+// =====================================
+
 module.exports = {
     createUser,
     findUserByEmail,
@@ -236,5 +294,6 @@ module.exports = {
     countUsers,
     getAllUsers,
     updateUser,
+    updateUserProfile,
     deleteUser
 };

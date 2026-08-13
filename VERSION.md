@@ -2,7 +2,7 @@
 
 ## Current Release
 
-**Atlas v0.6.3**
+**Atlas v0.7.0**
 
 ## Status
 
@@ -12,6 +12,23 @@ Stable
 
 August 2026
 
+## Release Theme
+
+Identity & Experience
+
+## Highlights
+
+- User Profile
+- Display Name
+- Username
+- Avatar
+- Bio
+- `GET /users/me`
+- `PATCH /users/me`
+- Database Migration System
+- Improved User Validation
+- Improved Developer Experience
+
 ## Next Planned Release
 
-Atlas v0.7.0 — Identity & Experience
+Samuel AI Foundation

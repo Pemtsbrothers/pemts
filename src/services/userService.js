@@ -27,7 +27,8 @@ async function getUser(id) {
 }
 
 // =====================================
-// Update User
+// Update User Account
+// Admin Only
 // =====================================
 
 async function updateUser(id, data) {
@@ -38,13 +39,53 @@ async function updateUser(id, data) {
         throw new Error("User not found.");
     }
 
-    const fullName = data.fullName ?? user.fullName;
-    const role = data.role ?? user.role;
+    const fullName =
+        data.fullName ?? user.fullName;
+
+    const role =
+        data.role ?? user.role;
 
     await userModel.updateUser(
         id,
         fullName,
         role
+    );
+
+    return await userModel.findUserById(id);
+
+}
+
+// =====================================
+// Update User Profile
+// Logged-in User
+// =====================================
+
+async function updateUserProfile(id, data) {
+
+    const user = await userModel.findUserById(id);
+
+    if (!user) {
+        throw new Error("User not found.");
+    }
+
+    const displayName =
+        data.displayName ?? user.displayName;
+
+    const username =
+        data.username ?? user.username;
+
+    const avatar =
+        data.avatar ?? user.avatar;
+
+    const bio =
+        data.bio ?? user.bio;
+
+    await userModel.updateUserProfile(
+        id,
+        displayName,
+        username,
+        avatar,
+        bio
     );
 
     return await userModel.findUserById(id);
@@ -69,9 +110,14 @@ async function deleteUser(id) {
 
 }
 
+// =====================================
+// Exports
+// =====================================
+
 module.exports = {
     getUsers,
     getUser,
     updateUser,
+    updateUserProfile,
     deleteUser
 };

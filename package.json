@@ -1,6 +1,6 @@
 {
   "name": "pemts",
-  "version": "0.6.3",
+  "version": "0.7.0",
   "description": "Official backend platform for PEMTS Atlas.",
   "main": "src/server.js",
   "type": "commonjs",
@@ -11,7 +11,8 @@
     "users:list": "node scripts/listUsers.js",
     "users:admin": "node scripts/makeAdmin.js",
     "users:role": "node scripts/changeRole.js",
-    "users:delete": "node scripts/deleteUser.js"
+    "users:delete": "node scripts/deleteUser.js",
+    "db:migrate": "node scripts/database/migrate.js"
   },
   "keywords": [
     "pemts",

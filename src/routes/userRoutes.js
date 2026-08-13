@@ -6,7 +6,11 @@ const authenticate = require("../middleware/authMiddleware");
 const adminOnly = require("../middleware/adminMiddleware");
 
 const userController = require("../controllers/userController");
-const validateUserUpdate = require("../validators/userValidator");
+
+const {
+    validateUserUpdate,
+    validateUserProfileUpdate
+} = require("../validators/userValidator");
 
 /**
  * @swagger
@@ -37,6 +41,50 @@ router.get(
     "/me",
     authenticate,
     userController.profile
+);
+
+/**
+ * @swagger
+ * /users/me:
+ *   patch:
+ *     summary: Update logged-in user profile
+ *     tags: [Users]
+ *     security:
+ *       - bearerAuth: []
+ *     requestBody:
+ *       required: true
+ *       content:
+ *         application/json:
+ *           schema:
+ *             type: object
+ *             properties:
+ *               displayName:
+ *                 type: string
+ *                 example: Peter Talabi
+ *               username:
+ *                 type: string
+ *                 example: peter_talabi
+ *               avatar:
+ *                 type: string
+ *                 example: https://example.com/avatar.jpg
+ *               bio:
+ *                 type: string
+ *                 example: Building PEMTS with purpose.
+ *     responses:
+ *       200:
+ *         description: Profile updated successfully
+ *       400:
+ *         description: Validation error
+ *       401:
+ *         description: Unauthorized
+ *       404:
+ *         description: User not found
+ */
+router.patch(
+    "/me",
+    authenticate,
+    validateUserProfileUpdate,
+    userController.updateProfile
 );
 
 // =====================================
@@ -166,6 +214,7 @@ router.get(
     authenticate,
     adminOnly,
     (req, res) => {
+
         res.json({
             success: true,
             message: "Welcome, Admin!",
@@ -174,6 +223,7 @@ router.get(
                 timestamp: new Date().toISOString()
             }
         });
+
     }
 );
 

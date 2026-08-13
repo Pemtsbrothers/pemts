@@ -2,8 +2,7 @@ const userService = require("../services/userService");
 const asyncHandler = require("../utils/asyncHandler");
 
 const {
-    successResponse,
-    errorResponse
+    successResponse
 } = require("../utils/apiResponse");
 
 // =====================================
@@ -18,6 +17,25 @@ const profile = asyncHandler(async (req, res) => {
         res,
         user,
         "Profile retrieved successfully."
+    );
+
+});
+
+// =====================================
+// Update My Profile
+// =====================================
+
+const updateProfile = asyncHandler(async (req, res) => {
+
+    const user = await userService.updateUserProfile(
+        req.user.id,
+        req.body
+    );
+
+    return successResponse(
+        res,
+        user,
+        "Profile updated successfully."
     );
 
 });
@@ -56,6 +74,7 @@ const getUser = asyncHandler(async (req, res) => {
 
 // =====================================
 // Update User
+// Admin Only
 // =====================================
 
 const updateUser = asyncHandler(async (req, res) => {
@@ -75,6 +94,7 @@ const updateUser = asyncHandler(async (req, res) => {
 
 // =====================================
 // Delete User
+// Admin Only
 // =====================================
 
 const deleteUser = asyncHandler(async (req, res) => {
@@ -89,8 +109,13 @@ const deleteUser = asyncHandler(async (req, res) => {
 
 });
 
+// =====================================
+// Exports
+// =====================================
+
 module.exports = {
     profile,
+    updateProfile,
     getUsers,
     getUser,
     updateUser,
