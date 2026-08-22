@@ -10,6 +10,11 @@ const {
     getProviderApiKey
 } = require("../config");
 
+const {
+    ProviderError,
+    PROVIDER_ERROR_CODES
+} = require("../../errors/providerError");
+
 // =====================================
 // OpenRouter Adapter
 // =====================================
@@ -41,24 +46,45 @@ class OpenRouterAdapter extends Adapter {
             request.trim().length === 0
         ) {
 
-            throw new Error(
-                "OpenRouter requires a non-empty request."
+            throw new ProviderError(
+                "OpenRouter requires a non-empty request.",
+                {
+                    code:
+                        PROVIDER_ERROR_CODES.REQUEST,
+
+                    provider:
+                        "OpenRouter"
+                }
             );
 
         }
 
         if (!this.apiKey) {
 
-            throw new Error(
-                "OpenRouter API key is not configured."
+            throw new ProviderError(
+                "OpenRouter API key is not configured.",
+                {
+                    code:
+                        PROVIDER_ERROR_CODES.CONFIGURATION,
+
+                    provider:
+                        "OpenRouter"
+                }
             );
 
         }
 
         if (!this.config.model) {
 
-            throw new Error(
-                "SAMUEL_MODEL is not configured."
+            throw new ProviderError(
+                "SAMUEL_MODEL is not configured.",
+                {
+                    code:
+                        PROVIDER_ERROR_CODES.CONFIGURATION,
+
+                    provider:
+                        "OpenRouter"
+                }
             );
 
         }
@@ -116,8 +142,18 @@ class OpenRouterAdapter extends Adapter {
 
             } catch (error) {
 
-                throw new Error(
-                    "OpenRouter returned an invalid response."
+                throw new ProviderError(
+                    "OpenRouter returned an invalid response.",
+                    {
+                        code:
+                            PROVIDER_ERROR_CODES.BAD_RESPONSE,
+
+                        provider:
+                            "OpenRouter",
+
+                        cause:
+                            error
+                    }
                 );
 
             }
@@ -128,23 +164,33 @@ class OpenRouterAdapter extends Adapter {
                     data?.error?.message ||
                     "OpenRouter request failed.";
 
-                const error =
-                    new Error(providerMessage);
+                let code =
+                    PROVIDER_ERROR_CODES.REQUEST;
 
-                error.code =
-                    response.status === 401
-                        ? "PROVIDER_AUTH_ERROR"
-                        : response.status === 429
-                            ? "PROVIDER_RATE_LIMITED"
-                            : "PROVIDER_REQUEST_ERROR";
+                if (response.status === 401) {
 
-                error.provider =
-                    "OpenRouter";
+                    code =
+                        PROVIDER_ERROR_CODES.AUTHENTICATION;
 
-                error.status =
-                    response.status;
+                } else if (response.status === 429) {
 
-                throw error;
+                    code =
+                        PROVIDER_ERROR_CODES.RATE_LIMITED;
+
+                }
+
+                throw new ProviderError(
+                    providerMessage,
+                    {
+                        code,
+
+                        provider:
+                            "OpenRouter",
+
+                        status:
+                            response.status
+                    }
+                );
 
             }
 
@@ -156,24 +202,23 @@ class OpenRouterAdapter extends Adapter {
                 message.trim().length === 0
             ) {
 
-                const error =
-                    new Error(
-                        "OpenRouter returned no usable response."
-                    );
+                throw new ProviderError(
+                    "OpenRouter returned no usable response.",
+                    {
+                        code:
+                            PROVIDER_ERROR_CODES.BAD_RESPONSE,
 
-                error.code =
-                    "PROVIDER_BAD_RESPONSE";
-
-                error.provider =
-                    "OpenRouter";
-
-                throw error;
+                        provider:
+                            "OpenRouter"
+                    }
+                );
 
             }
 
             return {
 
-                provider: "OpenRouter",
+                provider:
+                    "OpenRouter",
 
                 model:
                     data.model ||
@@ -188,24 +233,48 @@ class OpenRouterAdapter extends Adapter {
 
         } catch (error) {
 
-            if (error.name === "AbortError") {
+            if (
+                error instanceof ProviderError
+            ) {
 
-                const timeoutError =
-                    new Error(
-                        "OpenRouter request timed out."
-                    );
-
-                timeoutError.code =
-                    "PROVIDER_TIMEOUT";
-
-                timeoutError.provider =
-                    "OpenRouter";
-
-                throw timeoutError;
+                throw error;
 
             }
 
-            throw error;
+            if (
+                error.name === "AbortError"
+            ) {
+
+                throw new ProviderError(
+                    "OpenRouter request timed out.",
+                    {
+                        code:
+                            PROVIDER_ERROR_CODES.TIMEOUT,
+
+                        provider:
+                            "OpenRouter",
+
+                        cause:
+                            error
+                    }
+                );
+
+            }
+
+            throw new ProviderError(
+                error.message ||
+                    "OpenRouter request failed.",
+                {
+                    code:
+                        PROVIDER_ERROR_CODES.REQUEST,
+
+                    provider:
+                        "OpenRouter",
+
+                    cause:
+                        error
+                }
+            );
 
         } finally {
 
@@ -217,4 +286,9 @@ class OpenRouterAdapter extends Adapter {
 
 }
 
-module.exports = OpenRouterAdapter;
+// =====================================
+// Public Interface
+// =====================================
+
+module.exports =
+    OpenRouterAdapter;
