@@ -10,7 +10,8 @@ class SamuelResponse {
         identity = "Samuel",
         provider = null,
         result = null,
-        metadata = {}
+        metadata = {},
+        execution = null
     } = {}) {
 
         this.requestId =
@@ -27,6 +28,9 @@ class SamuelResponse {
 
         this.metadata =
             metadata || {};
+
+        this.execution =
+            execution;
 
         Object.freeze(this.metadata);
 
@@ -55,7 +59,10 @@ class SamuelResponse {
                 this.result,
 
             metadata:
-                this.metadata
+                this.metadata,
+
+            execution:
+                this.execution
 
         };
 

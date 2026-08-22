@@ -3,13 +3,17 @@
 // PEMTS Atlas
 // =====================================
 
-const identity = require("./identity");
+const identity =
+    require("./identity");
 
 const SamuelRequest =
     require("../contracts/request");
 
 const SamuelResponse =
     require("../contracts/response");
+
+const SamuelExecutionContext =
+    require("../context/executionContext");
 
 // =====================================
 // Orchestrator
@@ -66,6 +70,31 @@ class SamuelOrchestrator {
     }
 
     // =====================================
+    // Create Execution Context
+    // =====================================
+
+    createExecutionContext(request) {
+
+        const provider =
+            this.provider.getName
+                ? this.provider.getName()
+                : this.provider.name;
+
+        return new SamuelExecutionContext({
+
+            requestId:
+                request.requestId,
+
+            provider,
+
+            metadata:
+                request.metadata
+
+        });
+
+    }
+
+    // =====================================
     // Process Request
     // =====================================
 
@@ -74,6 +103,11 @@ class SamuelOrchestrator {
         const normalizedRequest =
             this.normalizeRequest(request);
 
+        const executionContext =
+            this.createExecutionContext(
+                normalizedRequest
+            );
+
         const result =
             await this.provider.execute(
                 normalizedRequest.input
@@ -81,23 +115,26 @@ class SamuelOrchestrator {
 
         return new SamuelResponse({
 
-    requestId:
-        normalizedRequest.requestId,
+            requestId:
+                normalizedRequest.requestId,
 
-    identity:
-        this.identity.name,
+            identity:
+                this.identity.name,
 
-    provider:
-        this.provider.getName
-            ? this.provider.getName()
-            : this.provider.name,
+            provider:
+                this.provider.getName
+                    ? this.provider.getName()
+                    : this.provider.name,
 
-    result,
+            result,
 
-    metadata:
-        normalizedRequest.metadata
+            metadata:
+                normalizedRequest.metadata,
 
-});
+            execution:
+                executionContext.toJSON()
+
+        });
 
     }
 
