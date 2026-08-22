@@ -1,8 +1,15 @@
 // =====================================
 // Samuel AI Orchestrator
+// PEMTS Atlas
 // =====================================
 
 const identity = require("./identity");
+
+const SamuelRequest =
+    require("../contracts/request");
+
+const SamuelResponse =
+    require("../contracts/response");
 
 // =====================================
 // Orchestrator
@@ -30,8 +37,31 @@ class SamuelOrchestrator {
 
         }
 
-        this.identity = identity;
-        this.provider = provider;
+        this.identity =
+            identity;
+
+        this.provider =
+            provider;
+
+    }
+
+    // =====================================
+    // Normalize Request
+    // =====================================
+
+    normalizeRequest(request) {
+
+        if (
+            request instanceof SamuelRequest
+        ) {
+
+            return request;
+
+        }
+
+        return new SamuelRequest(
+            request
+        );
 
     }
 
@@ -41,34 +71,41 @@ class SamuelOrchestrator {
 
     async process(request) {
 
-        if (
-            request === undefined ||
-            request === null
-        ) {
-
-            throw new Error(
-                "A request is required."
-            );
-
-        }
+        const normalizedRequest =
+            this.normalizeRequest(request);
 
         const result =
-            await this.provider.execute(request);
+            await this.provider.execute(
+                normalizedRequest.input
+            );
 
-        return {
+        return new SamuelResponse({
 
-            identity: this.identity.name,
+    requestId:
+        normalizedRequest.requestId,
 
-            provider: this.provider.getName
-                ? this.provider.getName()
-                : this.provider.name,
+    identity:
+        this.identity.name,
 
-            result
+    provider:
+        this.provider.getName
+            ? this.provider.getName()
+            : this.provider.name,
 
-        };
+    result,
+
+    metadata:
+        normalizedRequest.metadata
+
+});
 
     }
 
 }
 
-module.exports = SamuelOrchestrator;
+// =====================================
+// Public Interface
+// =====================================
+
+module.exports =
+    SamuelOrchestrator;
