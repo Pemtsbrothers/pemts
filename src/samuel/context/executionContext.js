@@ -8,17 +8,40 @@ const {
 } = require("./executionId");
 
 // =====================================
+// Execution Lifecycle
+// =====================================
+
+const EXECUTION_STATUS = Object.freeze({
+
+    RUNNING:
+        "running",
+
+    COMPLETED:
+        "completed",
+
+    FAILED:
+        "failed"
+
+});
+
+// =====================================
 // Execution Context
 // =====================================
 
 class SamuelExecutionContext {
 
     constructor({
+
         requestId = null,
+
         executionId = null,
+
         provider = null,
+
         model = null,
+
         metadata = {}
+
     } = {}) {
 
         this.requestId =
@@ -37,12 +60,108 @@ class SamuelExecutionContext {
         this.startedAt =
             new Date().toISOString();
 
+        this.status =
+            EXECUTION_STATUS.RUNNING;
+
+        this.completedAt =
+            null;
+
+        this.durationMs =
+            null;
+
         this.metadata =
             metadata || {};
 
         Object.freeze(this.metadata);
 
         Object.freeze(this);
+
+    }
+
+    // =====================================
+    // Complete Execution
+    // =====================================
+
+    complete() {
+
+        return this.#finalize(
+            EXECUTION_STATUS.COMPLETED
+        );
+
+    }
+
+    // =====================================
+    // Fail Execution
+    // =====================================
+
+    fail() {
+
+        return this.#finalize(
+            EXECUTION_STATUS.FAILED
+        );
+
+    }
+
+    // =====================================
+    // Finalize Execution
+    // =====================================
+
+    #finalize(status) {
+
+        if (
+            this.status !==
+            EXECUTION_STATUS.RUNNING
+        ) {
+
+            return this;
+
+        }
+
+        const completedAt =
+            new Date();
+
+        const startedAt =
+            new Date(
+                this.startedAt
+            );
+
+        const durationMs =
+            Math.max(
+
+                0,
+
+                completedAt.getTime() -
+                startedAt.getTime()
+
+            );
+
+        const context =
+            Object.create(
+                SamuelExecutionContext.prototype
+            );
+
+        Object.assign(
+
+            context,
+
+            this,
+
+            {
+
+                status,
+
+                completedAt:
+                    completedAt.toISOString(),
+
+                durationMs
+
+            }
+
+        );
+
+        Object.freeze(context);
+
+        return context;
 
     }
 
@@ -69,6 +188,15 @@ class SamuelExecutionContext {
             startedAt:
                 this.startedAt,
 
+            status:
+                this.status,
+
+            completedAt:
+                this.completedAt,
+
+            durationMs:
+                this.durationMs,
+
             metadata:
                 this.metadata
 
@@ -82,5 +210,10 @@ class SamuelExecutionContext {
 // Public Interface
 // =====================================
 
-module.exports =
-    SamuelExecutionContext;
+module.exports = {
+
+    SamuelExecutionContext,
+
+    EXECUTION_STATUS
+
+};
