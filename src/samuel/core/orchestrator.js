@@ -24,6 +24,9 @@ const {
 const SamuelObserverRegistry =
     require("../observation/observerRegistry");
 
+const SamuelTelemetryObserver =
+    require("../telemetry/telemetryObserver");
+
 // =====================================
 // Orchestrator
 // =====================================
@@ -32,7 +35,7 @@ class SamuelOrchestrator {
 
     constructor(
         provider,
-        observerRegistry = new SamuelObserverRegistry()
+        observerRegistry = null
     ) {
 
         if (!provider) {
@@ -50,6 +53,17 @@ class SamuelOrchestrator {
             throw new Error(
                 "Provider must implement execute()."
             );
+
+        }
+
+        if (observerRegistry === null) {
+
+            observerRegistry =
+                new SamuelObserverRegistry([
+
+                    new SamuelTelemetryObserver()
+
+                ]);
 
         }
 
