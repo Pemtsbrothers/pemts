@@ -118,6 +118,9 @@ class SamuelOrchestrator {
             requestId:
                 request.requestId,
 
+            traceId:
+                request.traceId,
+
             provider:
                 this.getProviderName(),
 

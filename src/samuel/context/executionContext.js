@@ -34,6 +34,8 @@ class SamuelExecutionContext {
 
         requestId = null,
 
+        traceId = null,
+
         executionId = null,
 
         provider = null,
@@ -46,6 +48,9 @@ class SamuelExecutionContext {
 
         this.requestId =
             requestId;
+
+        this.traceId =
+            traceId;
 
         this.executionId =
             executionId ||
@@ -175,6 +180,9 @@ class SamuelExecutionContext {
 
             requestId:
                 this.requestId,
+
+            traceId:
+                this.traceId,
 
             executionId:
                 this.executionId,

@@ -3,6 +3,18 @@
 // PEMTS Atlas
 // =====================================
 
+const {
+    generateRequestId
+} = require("../context/requestId");
+
+const {
+    generateTraceId
+} = require("../context/traceId");
+
+// =====================================
+// Request Contract
+// =====================================
+
 class SamuelRequest {
 
     constructor(input, options = {}) {
@@ -27,7 +39,11 @@ class SamuelRequest {
 
         this.requestId =
             options.requestId ||
-            null;
+            generateRequestId();
+
+        this.traceId =
+            options.traceId ||
+            generateTraceId();
 
         this.metadata =
             options.metadata || {};
@@ -48,6 +64,9 @@ class SamuelRequest {
 
             requestId:
                 this.requestId,
+
+            traceId:
+                this.traceId,
 
             input:
                 this.input,
