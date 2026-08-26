@@ -27,6 +27,9 @@ const SamuelObserverRegistry =
 const SamuelTelemetryObserver =
     require("../telemetry/telemetryObserver");
 
+const SamuelInMemoryTelemetrySink =
+    require("../telemetry/sinks/inMemoryTelemetrySink");
+
 // =====================================
 // Orchestrator
 // =====================================
@@ -58,12 +61,23 @@ class SamuelOrchestrator {
 
         if (observerRegistry === null) {
 
+            const telemetrySink =
+                new SamuelInMemoryTelemetrySink();
+
+            const telemetryObserver =
+                new SamuelTelemetryObserver(
+                    telemetrySink
+                );
+
             observerRegistry =
                 new SamuelObserverRegistry([
 
-                    new SamuelTelemetryObserver()
+                    telemetryObserver
 
                 ]);
+
+            this.telemetrySink =
+                telemetrySink;
 
         }
 

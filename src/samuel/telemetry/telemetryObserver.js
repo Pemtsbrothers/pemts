@@ -14,6 +14,31 @@ const {
 
 class SamuelTelemetryObserver {
 
+    constructor(sink) {
+
+        if (!sink) {
+
+            throw new Error(
+                "Samuel telemetry observer requires a telemetry sink."
+            );
+
+        }
+
+        if (
+            typeof sink.write !== "function"
+        ) {
+
+            throw new Error(
+                "Samuel telemetry sink must implement write()."
+            );
+
+        }
+
+        this.sink =
+            sink;
+
+    }
+
     // =====================================
     // Observe Execution Event
     // =====================================
@@ -56,44 +81,51 @@ class SamuelTelemetryObserver {
                 event.error
             );
 
-        return new SamuelTelemetryRecord({
+        const record =
+            new SamuelTelemetryRecord({
 
-            type:
-                event.type,
+                type:
+                    event.type,
 
-            requestId:
-                execution.requestId,
+                requestId:
+                    execution.requestId,
 
-            traceId:
-                execution.traceId,
+                traceId:
+                    execution.traceId,
 
-            executionId:
-                execution.executionId,
+                executionId:
+                    execution.executionId,
 
-            provider:
-                execution.provider,
+                provider:
+                    execution.provider,
 
-            model:
-                execution.model,
+                model:
+                    execution.model,
 
-            status:
-                execution.status,
+                status:
+                    execution.status,
 
-            startedAt:
-                execution.startedAt,
+                startedAt:
+                    execution.startedAt,
 
-            completedAt:
-                execution.completedAt,
+                completedAt:
+                    execution.completedAt,
 
-            durationMs:
-                execution.durationMs,
+                durationMs:
+                    execution.durationMs,
 
-            error,
+                error,
 
-            occurredAt:
-                event.occurredAt
+                occurredAt:
+                    event.occurredAt
 
-        });
+            });
+
+        await this.sink.write(
+            record
+        );
+
+        return record;
 
     }
 
