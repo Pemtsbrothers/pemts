@@ -27,6 +27,9 @@ const SamuelObserverRegistry =
 const SamuelTelemetryService =
     require("../telemetry/telemetryService");
 
+const SamuelProviderRouter =
+    require("../routing/providerRouter");
+
 // =====================================
 // Orchestrator
 // =====================================
@@ -36,7 +39,9 @@ class SamuelOrchestrator {
     constructor(
         provider,
         observerRegistry = null,
-        telemetryService = null
+        telemetryService = null,
+        providerRouter = null,
+        providerKey = null
     ) {
 
         // =====================================
@@ -57,6 +62,34 @@ class SamuelOrchestrator {
 
             throw new Error(
                 "Provider must implement execute()."
+            );
+
+        }
+
+        // =====================================
+        // Validate Provider Router
+        // =====================================
+
+        if (
+            providerRouter !== null &&
+            !(
+                providerRouter instanceof SamuelProviderRouter
+            )
+        ) {
+
+            throw new Error(
+                "Samuel provider router must implement the provider router contract."
+            );
+
+        }
+
+        if (
+            providerRouter !== null &&
+            typeof providerKey !== "string"
+        ) {
+
+            throw new Error(
+                "Samuel provider key is required when a provider router is supplied."
             );
 
         }
@@ -144,6 +177,12 @@ class SamuelOrchestrator {
         this.provider =
             provider;
 
+        this.providerRouter =
+            providerRouter;
+
+        this.providerKey =
+            providerKey;
+
         this.observerRegistry =
             observerRegistry;
 
@@ -173,14 +212,37 @@ class SamuelOrchestrator {
     }
 
     // =====================================
+    // Resolve Provider
+    // =====================================
+
+    resolveProvider() {
+
+        if (
+            this.providerRouter !== null
+        ) {
+
+            return this.providerRouter.resolve(
+                this.providerKey
+            );
+
+        }
+
+        return this.provider;
+
+    }
+
+    // =====================================
     // Resolve Provider Name
     // =====================================
 
     getProviderName() {
 
-        return this.provider.getName
-            ? this.provider.getName()
-            : this.provider.name;
+        const provider =
+            this.resolveProvider();
+
+        return provider.getName
+            ? provider.getName()
+            : provider.name;
 
     }
 
@@ -301,6 +363,9 @@ class SamuelOrchestrator {
                 request
             );
 
+        const provider =
+            this.resolveProvider();
+
         const executionContext =
             this.createExecutionContext(
                 normalizedRequest
@@ -330,7 +395,7 @@ class SamuelOrchestrator {
         try {
 
             const result =
-                await this.provider.execute(
+                await provider.execute(
                     normalizedRequest.input
                 );
 

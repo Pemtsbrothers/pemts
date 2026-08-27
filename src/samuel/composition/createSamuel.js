@@ -48,6 +48,10 @@ function createSamuel(provider = null) {
                 provider
             };
 
+    // =====================================
+    // Validate Provider
+    // =====================================
+
     if (
         !providerDefinition.provider ||
         typeof providerDefinition.provider.execute !== "function"
@@ -133,7 +137,11 @@ function createSamuel(provider = null) {
 
             observerRegistry,
 
-            telemetryService
+            telemetryService,
+
+            providerRouter,
+
+            providerDefinition.key
 
         );
 
