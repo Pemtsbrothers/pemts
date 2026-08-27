@@ -14,28 +14,41 @@ const {
 
 class SamuelTelemetryObserver {
 
-    constructor(sink) {
+    constructor({
 
-        if (!sink) {
+        sink = null,
+
+        metricsCollector = null
+
+    } = {}) {
+
+        if (
+            sink !== null &&
+            typeof sink.write !== "function"
+        ) {
 
             throw new Error(
-                "Samuel telemetry observer requires a telemetry sink."
+                "Samuel telemetry observer sink must implement write()."
             );
 
         }
 
         if (
-            typeof sink.write !== "function"
+            metricsCollector !== null &&
+            typeof metricsCollector.record !== "function"
         ) {
 
             throw new Error(
-                "Samuel telemetry sink must implement write()."
+                "Samuel telemetry observer metrics collector must implement record()."
             );
 
         }
 
         this.sink =
             sink;
+
+        this.metricsCollector =
+            metricsCollector;
 
     }
 
@@ -76,11 +89,6 @@ class SamuelTelemetryObserver {
         const execution =
             event.execution;
 
-        const error =
-            this.serializeError(
-                event.error
-            );
-
         const record =
             new SamuelTelemetryRecord({
 
@@ -114,16 +122,39 @@ class SamuelTelemetryObserver {
                 durationMs:
                     execution.durationMs,
 
-                error,
+                error:
+                    this.serializeError(
+                        event.error
+                    ),
 
                 occurredAt:
                     event.occurredAt
 
             });
 
-        await this.sink.write(
-            record
-        );
+        // =====================================
+        // Persist Telemetry
+        // =====================================
+
+        if (this.sink !== null) {
+
+            await this.sink.write(
+                record
+            );
+
+        }
+
+        // =====================================
+        // Record Metrics
+        // =====================================
+
+        if (this.metricsCollector !== null) {
+
+            await this.metricsCollector.record(
+                record
+            );
+
+        }
 
         return record;
 

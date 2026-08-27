@@ -30,6 +30,9 @@ const SamuelTelemetryObserver =
 const SamuelInMemoryTelemetrySink =
     require("../telemetry/sinks/inMemoryTelemetrySink");
 
+const SamuelInMemoryMetricsCollector =
+    require("../metrics/inMemoryMetricsCollector");
+
 // =====================================
 // Orchestrator
 // =====================================
@@ -38,8 +41,14 @@ class SamuelOrchestrator {
 
     constructor(
         provider,
-        observerRegistry = null
+        observerRegistry = null,
+        telemetrySink = null,
+        metricsCollector = null
     ) {
+
+        // =====================================
+        // Validate Provider
+        // =====================================
 
         if (!provider) {
 
@@ -59,27 +68,63 @@ class SamuelOrchestrator {
 
         }
 
-        if (observerRegistry === null) {
+        // =====================================
+        // Determine Infrastructure Mode
+        // =====================================
 
-            const telemetrySink =
+        const usingDefaultRegistry =
+            observerRegistry === null;
+
+        // =====================================
+        // Default Telemetry Infrastructure
+        // =====================================
+
+        if (
+            usingDefaultRegistry &&
+            telemetrySink === null
+        ) {
+
+            telemetrySink =
                 new SamuelInMemoryTelemetrySink();
 
-            const telemetryObserver =
-                new SamuelTelemetryObserver(
-                    telemetrySink
-                );
+        }
+
+        if (
+            usingDefaultRegistry &&
+            metricsCollector === null
+        ) {
+
+            metricsCollector =
+                new SamuelInMemoryMetricsCollector();
+
+        }
+
+        // =====================================
+        // Default Observer Registry
+        // =====================================
+
+        if (usingDefaultRegistry) {
 
             observerRegistry =
                 new SamuelObserverRegistry([
 
-                    telemetryObserver
+                    new SamuelTelemetryObserver({
+
+                        sink:
+                            telemetrySink,
+
+                        metricsCollector:
+                            metricsCollector
+
+                    })
 
                 ]);
 
-            this.telemetrySink =
-                telemetrySink;
-
         }
+
+        // =====================================
+        // Validate Observer Registry
+        // =====================================
 
         if (
             !observerRegistry ||
@@ -92,6 +137,10 @@ class SamuelOrchestrator {
 
         }
 
+        // =====================================
+        // Store Dependencies
+        // =====================================
+
         this.identity =
             identity;
 
@@ -100,6 +149,12 @@ class SamuelOrchestrator {
 
         this.observerRegistry =
             observerRegistry;
+
+        this.telemetrySink =
+            telemetrySink;
+
+        this.metricsCollector =
+            metricsCollector;
 
     }
 
@@ -220,6 +275,9 @@ class SamuelOrchestrator {
             requestId:
                 request.requestId,
 
+            traceId:
+                request.traceId,
+
             identity:
                 this.identity.name,
 
@@ -254,6 +312,10 @@ class SamuelOrchestrator {
                 normalizedRequest
             );
 
+        // =====================================
+        // Execution Started
+        // =====================================
+
         const startedEvent =
             this.createExecutionEvent(
 
@@ -267,12 +329,20 @@ class SamuelOrchestrator {
             startedEvent
         );
 
+        // =====================================
+        // Provider Execution
+        // =====================================
+
         try {
 
             const result =
                 await this.provider.execute(
                     normalizedRequest.input
                 );
+
+            // =====================================
+            // Execution Completed
+            // =====================================
 
             const completedContext =
                 executionContext.complete();
@@ -301,6 +371,10 @@ class SamuelOrchestrator {
             );
 
         } catch (error) {
+
+            // =====================================
+            // Execution Failed
+            // =====================================
 
             const failedContext =
                 executionContext.fail();
