@@ -12,6 +12,9 @@ const SamuelObserverRegistry =
 const SamuelInMemoryProviderRouter =
     require("../routing/inMemoryProviderRouter");
 
+const SamuelDefaultProviderSelection =
+    require("../selection/defaultProviderSelection");
+
 const {
     createProviderDefinition
 } =
@@ -40,12 +43,14 @@ function createSamuel(provider = null) {
         provider === null
             ? createProviderDefinition()
             : {
+
                 key:
                     provider.getName
                         ? provider.getName()
                         : provider.name,
 
                 provider
+
             };
 
     // =====================================
@@ -63,6 +68,17 @@ function createSamuel(provider = null) {
 
     }
 
+    if (
+        typeof providerDefinition.key !== "string" ||
+        providerDefinition.key.trim() === ""
+    ) {
+
+        throw new Error(
+            "Samuel composition provider key is required."
+        );
+
+    }
+
     // =====================================
     // Provider Router
     // =====================================
@@ -76,12 +92,34 @@ function createSamuel(provider = null) {
         });
 
     // =====================================
+    // Provider Selection
+    // =====================================
+
+    const providerSelection =
+        new SamuelDefaultProviderSelection(
+            providerDefinition.key
+        );
+
+    // =====================================
+    // Select Active Provider
+    // =====================================
+
+    const selectedProviderKey =
+        providerSelection.select(
+
+            null,
+
+            providerRouter.list()
+
+        );
+
+    // =====================================
     // Resolve Active Provider
     // =====================================
 
     const activeProvider =
         providerRouter.resolve(
-            providerDefinition.key
+            selectedProviderKey
         );
 
     // =====================================
@@ -137,11 +175,7 @@ function createSamuel(provider = null) {
 
             observerRegistry,
 
-            telemetryService,
-
-            providerRouter,
-
-            providerDefinition.key
+            telemetryService
 
         );
 
@@ -152,8 +186,11 @@ function createSamuel(provider = null) {
     samuel.providerRouter =
         providerRouter;
 
+    samuel.providerSelection =
+        providerSelection;
+
     samuel.providerKey =
-        providerDefinition.key;
+        selectedProviderKey;
 
     return samuel;
 
