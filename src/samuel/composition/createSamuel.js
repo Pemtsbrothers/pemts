@@ -9,6 +9,14 @@ const SamuelOrchestrator =
 const SamuelObserverRegistry =
     require("../observation/observerRegistry");
 
+const SamuelInMemoryProviderRouter =
+    require("../routing/inMemoryProviderRouter");
+
+const {
+    createProviderDefinition
+} =
+    require("../providers/factory/providerFactory");
+
 const SamuelInMemoryTelemetrySink =
     require("../telemetry/sinks/inMemoryTelemetrySink");
 
@@ -22,22 +30,27 @@ const SamuelInMemoryTelemetryService =
 // Create Samuel
 // =====================================
 
-function createSamuel(provider) {
+function createSamuel(provider = null) {
 
     // =====================================
-    // Validate Provider
+    // Provider Infrastructure
     // =====================================
 
-    if (!provider) {
+    const providerDefinition =
+        provider === null
+            ? createProviderDefinition()
+            : {
+                key:
+                    provider.getName
+                        ? provider.getName()
+                        : provider.name,
 
-        throw new Error(
-            "Samuel composition requires an AI provider."
-        );
-
-    }
+                provider
+            };
 
     if (
-        typeof provider.execute !== "function"
+        !providerDefinition.provider ||
+        typeof providerDefinition.provider.execute !== "function"
     ) {
 
         throw new Error(
@@ -45,6 +58,27 @@ function createSamuel(provider) {
         );
 
     }
+
+    // =====================================
+    // Provider Router
+    // =====================================
+
+    const providerRouter =
+        new SamuelInMemoryProviderRouter({
+
+            [providerDefinition.key]:
+                providerDefinition.provider
+
+        });
+
+    // =====================================
+    // Resolve Active Provider
+    // =====================================
+
+    const activeProvider =
+        providerRouter.resolve(
+            providerDefinition.key
+        );
 
     // =====================================
     // Telemetry Infrastructure
@@ -92,15 +126,28 @@ function createSamuel(provider) {
     // Samuel Orchestrator
     // =====================================
 
-    return new SamuelOrchestrator(
+    const samuel =
+        new SamuelOrchestrator(
 
-        provider,
+            activeProvider,
 
-        observerRegistry,
+            observerRegistry,
 
-        telemetryService
+            telemetryService
 
-    );
+        );
+
+    // =====================================
+    // Expose Composition Infrastructure
+    // =====================================
+
+    samuel.providerRouter =
+        providerRouter;
+
+    samuel.providerKey =
+        providerDefinition.key;
+
+    return samuel;
 
 }
 

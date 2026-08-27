@@ -17,7 +17,7 @@ const OpenRouterAdapter =
     require("../adapters/openrouterAdapter");
 
 // =====================================
-// Provider Factory
+// Create Provider
 // =====================================
 
 function createProvider() {
@@ -82,11 +82,36 @@ function createProvider() {
 }
 
 // =====================================
+// Create Provider Definition
+// =====================================
+
+function createProviderDefinition() {
+
+    const config =
+        getProviderConfig();
+
+    const provider =
+        createProvider();
+
+    return {
+
+        key:
+            config.provider,
+
+        provider
+
+    };
+
+}
+
+// =====================================
 // Public Interface
 // =====================================
 
 module.exports = {
 
-    createProvider
+    createProvider,
+
+    createProviderDefinition
 
 };
