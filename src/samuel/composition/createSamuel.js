@@ -9,9 +9,6 @@ const SamuelOrchestrator =
 const SamuelObserverRegistry =
     require("../observation/observerRegistry");
 
-const SamuelTelemetryObserver =
-    require("../telemetry/telemetryObserver");
-
 const SamuelInMemoryTelemetrySink =
     require("../telemetry/sinks/inMemoryTelemetrySink");
 
@@ -27,10 +24,24 @@ const SamuelInMemoryTelemetryService =
 
 function createSamuel(provider) {
 
+    // =====================================
+    // Validate Provider
+    // =====================================
+
     if (!provider) {
 
         throw new Error(
             "Samuel composition requires an AI provider."
+        );
+
+    }
+
+    if (
+        typeof provider.execute !== "function"
+    ) {
+
+        throw new Error(
+            "Samuel composition provider must implement execute()."
         );
 
     }
@@ -63,15 +74,17 @@ function createSamuel(provider) {
     const observerRegistry =
         new SamuelObserverRegistry([
 
-            new SamuelTelemetryObserver({
+            {
 
-                sink:
-                    telemetrySink,
+                async observe(event) {
 
-                metricsCollector:
-                    metricsCollector
+                    return telemetryService.record(
+                        event
+                    );
 
-            })
+                }
+
+            }
 
         ]);
 

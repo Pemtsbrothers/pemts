@@ -27,11 +27,19 @@ function createProvider() {
 
     switch (config.provider) {
 
+        // =====================================
+        // Test Provider
+        // =====================================
+
         case "test":
 
             return new AdapterProvider(
                 new TestAdapter()
             );
+
+        // =====================================
+        // OpenRouter Provider
+        // =====================================
 
         case "openrouter":
 
@@ -39,17 +47,29 @@ function createProvider() {
                 new OpenRouterAdapter()
             );
 
+        // =====================================
+        // OpenAI
+        // =====================================
+
         case "openai":
 
             throw new Error(
                 "OpenAI provider is not implemented yet."
             );
 
+        // =====================================
+        // Anthropic
+        // =====================================
+
         case "anthropic":
 
             throw new Error(
                 "Anthropic provider is not implemented yet."
             );
+
+        // =====================================
+        // Unsupported Provider
+        // =====================================
 
         default:
 
@@ -61,6 +81,12 @@ function createProvider() {
 
 }
 
+// =====================================
+// Public Interface
+// =====================================
+
 module.exports = {
+
     createProvider
+
 };
