@@ -29,6 +29,10 @@ class SamuelInMemoryTelemetryService
 
         super();
 
+        // =====================================
+        // Validate Sink
+        // =====================================
+
         if (!sink) {
 
             throw new Error(
@@ -47,6 +51,10 @@ class SamuelInMemoryTelemetryService
             );
 
         }
+
+        // =====================================
+        // Validate Metrics Collector
+        // =====================================
 
         if (!metricsCollector) {
 
@@ -68,11 +76,19 @@ class SamuelInMemoryTelemetryService
 
         }
 
+        // =====================================
+        // Store Dependencies
+        // =====================================
+
         this.sink =
             sink;
 
         this.metricsCollector =
             metricsCollector;
+
+        // =====================================
+        // Create Telemetry Observer
+        // =====================================
 
         this.observer =
             new SamuelTelemetryObserver({
@@ -84,6 +100,10 @@ class SamuelInMemoryTelemetryService
                     this.metricsCollector
 
             });
+
+        // =====================================
+        // Create Telemetry Query
+        // =====================================
 
         this.query =
             new SamuelInMemoryTelemetryQuery(

@@ -24,14 +24,14 @@ const {
 const SamuelObserverRegistry =
     require("../observation/observerRegistry");
 
-const SamuelTelemetryObserver =
-    require("../telemetry/telemetryObserver");
-
 const SamuelInMemoryTelemetrySink =
     require("../telemetry/sinks/inMemoryTelemetrySink");
 
 const SamuelInMemoryMetricsCollector =
     require("../metrics/inMemoryMetricsCollector");
+
+const SamuelInMemoryTelemetryService =
+    require("../telemetry/inMemoryTelemetryService");
 
 // =====================================
 // Orchestrator
@@ -42,8 +42,7 @@ class SamuelOrchestrator {
     constructor(
         provider,
         observerRegistry = null,
-        telemetrySink = null,
-        metricsCollector = null
+        telemetryService = null
     ) {
 
         // =====================================
@@ -76,26 +75,45 @@ class SamuelOrchestrator {
             observerRegistry === null;
 
         // =====================================
-        // Default Telemetry Infrastructure
+        // Default Telemetry Service
         // =====================================
 
         if (
             usingDefaultRegistry &&
-            telemetrySink === null
+            telemetryService === null
         ) {
 
-            telemetrySink =
+            const telemetrySink =
                 new SamuelInMemoryTelemetrySink();
+
+            const metricsCollector =
+                new SamuelInMemoryMetricsCollector();
+
+            telemetryService =
+                new SamuelInMemoryTelemetryService({
+
+                    sink:
+                        telemetrySink,
+
+                    metricsCollector:
+                        metricsCollector
+
+                });
 
         }
 
+        // =====================================
+        // Validate Telemetry Service
+        // =====================================
+
         if (
-            usingDefaultRegistry &&
-            metricsCollector === null
+            telemetryService !== null &&
+            typeof telemetryService.record !== "function"
         ) {
 
-            metricsCollector =
-                new SamuelInMemoryMetricsCollector();
+            throw new Error(
+                "Samuel telemetry service must implement record()."
+            );
 
         }
 
@@ -108,15 +126,17 @@ class SamuelOrchestrator {
             observerRegistry =
                 new SamuelObserverRegistry([
 
-                    new SamuelTelemetryObserver({
+                    {
 
-                        sink:
-                            telemetrySink,
+                        async observe(event) {
 
-                        metricsCollector:
-                            metricsCollector
+                            return telemetryService.record(
+                                event
+                            );
 
-                    })
+                        }
+
+                    }
 
                 ]);
 
@@ -150,11 +170,8 @@ class SamuelOrchestrator {
         this.observerRegistry =
             observerRegistry;
 
-        this.telemetrySink =
-            telemetrySink;
-
-        this.metricsCollector =
-            metricsCollector;
+        this.telemetryService =
+            telemetryService;
 
     }
 
