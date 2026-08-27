@@ -24,14 +24,8 @@ const {
 const SamuelObserverRegistry =
     require("../observation/observerRegistry");
 
-const SamuelInMemoryTelemetrySink =
-    require("../telemetry/sinks/inMemoryTelemetrySink");
-
-const SamuelInMemoryMetricsCollector =
-    require("../metrics/inMemoryMetricsCollector");
-
-const SamuelInMemoryTelemetryService =
-    require("../telemetry/inMemoryTelemetryService");
+const SamuelTelemetryService =
+    require("../telemetry/telemetryService");
 
 // =====================================
 // Orchestrator
@@ -75,7 +69,7 @@ class SamuelOrchestrator {
             observerRegistry === null;
 
         // =====================================
-        // Default Telemetry Service
+        // Validate Telemetry Service
         // =====================================
 
         if (
@@ -83,28 +77,11 @@ class SamuelOrchestrator {
             telemetryService === null
         ) {
 
-            const telemetrySink =
-                new SamuelInMemoryTelemetrySink();
-
-            const metricsCollector =
-                new SamuelInMemoryMetricsCollector();
-
-            telemetryService =
-                new SamuelInMemoryTelemetryService({
-
-                    sink:
-                        telemetrySink,
-
-                    metricsCollector:
-                        metricsCollector
-
-                });
+            throw new Error(
+                "Samuel telemetry service is required when using the default observer registry."
+            );
 
         }
-
-        // =====================================
-        // Validate Telemetry Service
-        // =====================================
 
         if (
             telemetryService !== null &&
