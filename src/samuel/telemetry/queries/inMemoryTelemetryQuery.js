@@ -7,7 +7,7 @@ const SamuelTelemetryQuery =
     require("./telemetryQuery");
 
 // =====================================
-// Telemetry Query
+// In-Memory Telemetry Query
 // =====================================
 
 class SamuelInMemoryTelemetryQuery
@@ -46,28 +46,43 @@ class SamuelInMemoryTelemetryQuery
 
     async read(filters = {}) {
 
-        if (
-            !filters ||
-            typeof filters !== "object" ||
-            Array.isArray(filters)
-        ) {
-
-            throw new Error(
-                "Samuel telemetry query filters must be an object."
-            );
-
-        }
+        this.validateFilters(
+            filters
+        );
 
         const records =
             await this.sink.read();
 
-        return records.filter(
-            record =>
-                this.matchesFilters(
-                    record,
-                    filters
-                )
-        );
+        const filteredRecords =
+            records.filter(
+                record =>
+                    this.matchesFilters(
+                        record,
+                        filters
+                    )
+            );
+
+        const offset =
+            filters.offset === undefined
+                ? 0
+                : filters.offset;
+
+        const limit =
+            filters.limit === undefined
+                ? null
+                : filters.limit;
+
+        const paginatedRecords =
+            filteredRecords.slice(
+                offset,
+                limit === null
+                    ? undefined
+                    : offset + limit
+            );
+
+        return [
+            ...paginatedRecords
+        ];
 
     }
 
@@ -77,13 +92,10 @@ class SamuelInMemoryTelemetryQuery
 
     async findByRequestId(requestId) {
 
-        if (!requestId) {
-
-            throw new Error(
-                "Samuel telemetry query requires a requestId."
-            );
-
-        }
+        this.validateIdentifier(
+            requestId,
+            "requestId"
+        );
 
         return this.read({
 
@@ -99,13 +111,10 @@ class SamuelInMemoryTelemetryQuery
 
     async findByTraceId(traceId) {
 
-        if (!traceId) {
-
-            throw new Error(
-                "Samuel telemetry query requires a traceId."
-            );
-
-        }
+        this.validateIdentifier(
+            traceId,
+            "traceId"
+        );
 
         return this.read({
 
@@ -121,13 +130,10 @@ class SamuelInMemoryTelemetryQuery
 
     async findByExecutionId(executionId) {
 
-        if (!executionId) {
-
-            throw new Error(
-                "Samuel telemetry query requires an executionId."
-            );
-
-        }
+        this.validateIdentifier(
+            executionId,
+            "executionId"
+        );
 
         return this.read({
 
@@ -138,15 +144,113 @@ class SamuelInMemoryTelemetryQuery
     }
 
     // =====================================
+    // Validate Filters
+    // =====================================
+
+    validateFilters(filters) {
+
+        if (
+            !filters ||
+            typeof filters !== "object" ||
+            Array.isArray(filters)
+        ) {
+
+            throw new Error(
+                "Samuel telemetry query filters must be an object."
+            );
+
+        }
+
+        if (
+            filters.limit !== undefined
+        ) {
+
+            this.validateNonNegativeInteger(
+                filters.limit,
+                "limit"
+            );
+
+        }
+
+        if (
+            filters.offset !== undefined
+        ) {
+
+            this.validateNonNegativeInteger(
+                filters.offset,
+                "offset"
+            );
+
+        }
+
+    }
+
+    // =====================================
+    // Validate Identifier
+    // =====================================
+
+    validateIdentifier(
+        value,
+        field
+    ) {
+
+        if (
+            typeof value !== "string" ||
+            value.trim() === ""
+        ) {
+
+            throw new Error(
+                `Samuel telemetry query requires a ${field}.`
+            );
+
+        }
+
+    }
+
+    // =====================================
+    // Validate Non-Negative Integer
+    // =====================================
+
+    validateNonNegativeInteger(
+        value,
+        field
+    ) {
+
+        if (
+            !Number.isInteger(value) ||
+            value < 0
+        ) {
+
+            throw new Error(
+                `Samuel telemetry query ${field} must be a non-negative integer.`
+            );
+
+        }
+
+    }
+
+    // =====================================
     // Match Filters
     // =====================================
 
-    matchesFilters(record, filters) {
+    matchesFilters(
+        record,
+        filters
+    ) {
 
         for (
             const [key, value]
             of Object.entries(filters)
         ) {
+
+            if (
+                key === "limit" ||
+                key === "offset"
+            ) {
+
+                continue;
+
+            }
 
             if (
                 record[key] !== value
