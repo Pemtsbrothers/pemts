@@ -5,7 +5,8 @@
 
 const {
     getProviderConfig
-} = require("../config");
+} =
+    require("../config");
 
 const AdapterProvider =
     require("../adapterProvider");
@@ -15,6 +16,46 @@ const TestAdapter =
 
 const OpenRouterAdapter =
     require("../adapters/openrouterAdapter");
+
+const SamuelDefaultProviderCapability =
+    require("../../capabilities/defaultProviderCapability");
+
+// =====================================
+// Provider Capability Definitions
+// =====================================
+
+const PROVIDER_CAPABILITIES =
+    Object.freeze({
+
+        test:
+            Object.freeze({
+
+                chat:
+                    true,
+
+                text:
+                    true,
+
+                streaming:
+                    false
+
+            }),
+
+        openrouter:
+            Object.freeze({
+
+                chat:
+                    true,
+
+                text:
+                    true,
+
+                streaming:
+                    false
+
+            })
+
+    });
 
 // =====================================
 // Create Provider
@@ -82,6 +123,38 @@ function createProvider() {
 }
 
 // =====================================
+// Create Provider Capability
+// =====================================
+
+function createProviderCapability(
+    providerKey
+) {
+
+    const normalizedProviderKey =
+        String(providerKey || "")
+            .trim()
+            .toLowerCase();
+
+    const capabilities =
+        PROVIDER_CAPABILITIES[
+            normalizedProviderKey
+        ];
+
+    if (!capabilities) {
+
+        throw new Error(
+            `Samuel provider capabilities are not defined: ${normalizedProviderKey}`
+        );
+
+    }
+
+    return new SamuelDefaultProviderCapability(
+        capabilities
+    );
+
+}
+
+// =====================================
 // Create Provider Definition
 // =====================================
 
@@ -93,12 +166,24 @@ function createProviderDefinition() {
     const provider =
         createProvider();
 
+    const capability =
+        createProviderCapability(
+            config.provider
+        );
+
+    const capabilities =
+        capability.describe(
+            provider
+        );
+
     return {
 
         key:
             config.provider,
 
-        provider
+        provider,
+
+        capabilities
 
     };
 
@@ -111,6 +196,8 @@ function createProviderDefinition() {
 module.exports = {
 
     createProvider,
+
+    createProviderCapability,
 
     createProviderDefinition
 
