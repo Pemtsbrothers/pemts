@@ -62,13 +62,55 @@ class SamuelInMemoryProviderRouter
             provider
         );
 
-        this.providers[
+        const key =
             this.normalizeProviderKey(
                 providerKey
-            )
-        ] = provider;
+            );
+
+        this.providers[key] = {
+
+            key,
+
+            provider,
+
+            capabilities:
+                null
+
+        };
 
         return provider;
+
+    }
+
+    // =====================================
+    // Register Provider Definition
+    // =====================================
+
+    registerDefinition(definition) {
+
+        this.validateProviderDefinition(
+            definition
+        );
+
+        const key =
+            this.normalizeProviderKey(
+                definition.key
+            );
+
+        this.providers[key] = {
+
+            key,
+
+            provider:
+                definition.provider,
+
+            capabilities:
+                definition.capabilities ||
+                null
+
+        };
+
+        return definition;
 
     }
 
@@ -87,13 +129,15 @@ class SamuelInMemoryProviderRouter
                 providerKey
             );
 
-        const provider =
+        const definition =
             this.providers[key] ||
             null;
 
         delete this.providers[key];
 
-        return provider;
+        return definition
+            ? definition.provider
+            : null;
 
     }
 
@@ -102,6 +146,21 @@ class SamuelInMemoryProviderRouter
     // =====================================
 
     resolve(providerKey) {
+
+        const definition =
+            this.resolveDefinition(
+                providerKey
+            );
+
+        return definition.provider;
+
+    }
+
+    // =====================================
+    // Resolve Provider Definition
+    // =====================================
+
+    resolveDefinition(providerKey) {
 
         this.validateProviderKey(
             providerKey
@@ -112,10 +171,10 @@ class SamuelInMemoryProviderRouter
                 providerKey
             );
 
-        const provider =
+        const definition =
             this.providers[key];
 
-        if (!provider) {
+        if (!definition) {
 
             throw new Error(
                 `Samuel provider is not registered: ${key}`
@@ -123,7 +182,7 @@ class SamuelInMemoryProviderRouter
 
         }
 
-        return provider;
+        return definition;
 
     }
 
@@ -155,6 +214,29 @@ class SamuelInMemoryProviderRouter
 
         return Object.keys(
             this.providers
+        );
+
+    }
+
+    // =====================================
+    // List Provider Definitions
+    // =====================================
+
+    listDefinitions() {
+
+        return Object.values(
+            this.providers
+        ).map(
+            definition => ({
+                key:
+                    definition.key,
+
+                provider:
+                    definition.provider,
+
+                capabilities:
+                    definition.capabilities
+            })
         );
 
     }
@@ -203,6 +285,51 @@ class SamuelInMemoryProviderRouter
 
             throw new Error(
                 "Samuel provider router provider must implement execute()."
+            );
+
+        }
+
+    }
+
+    // =====================================
+    // Validate Provider Definition
+    // =====================================
+
+    validateProviderDefinition(
+        definition
+    ) {
+
+        if (
+            !definition ||
+            typeof definition !== "object" ||
+            Array.isArray(definition)
+        ) {
+
+            throw new Error(
+                "Samuel provider router requires a provider definition."
+            );
+
+        }
+
+        this.validateProviderKey(
+            definition.key
+        );
+
+        this.validateProvider(
+            definition.provider
+        );
+
+        if (
+            definition.capabilities !== null &&
+            definition.capabilities !== undefined &&
+            (
+                typeof definition.capabilities !== "object" ||
+                Array.isArray(definition.capabilities)
+            )
+        ) {
+
+            throw new Error(
+                "Samuel provider router capabilities must be an object."
             );
 
         }
