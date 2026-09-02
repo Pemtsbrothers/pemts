@@ -41,39 +41,47 @@ class SamuelDefaultProviderSelection
 
     select(
         request,
-        availableProviders = []
+        availableDefinitions = []
     ) {
 
         if (
-            !Array.isArray(availableProviders)
+            !Array.isArray(
+                availableDefinitions
+            )
         ) {
 
             throw new Error(
-                "Samuel provider selection requires an available providers list."
+                "Samuel provider selection requires provider definitions."
             );
 
         }
 
         if (
-            availableProviders.length === 0
+            availableDefinitions.length === 0
         ) {
 
             throw new Error(
-                "Samuel provider selection requires at least one available provider."
+                "Samuel provider selection requires at least one provider definition."
             );
 
         }
 
-        const normalizedProviders =
-            availableProviders.map(
-                providerKey =>
-                    String(providerKey)
-                        .trim()
-                        .toLowerCase()
-            );
+        const normalizedKeys =
+            availableDefinitions
+                .filter(
+                    definition =>
+                        definition &&
+                        typeof definition.key === "string"
+                )
+                .map(
+                    definition =>
+                        definition.key
+                            .trim()
+                            .toLowerCase()
+                );
 
         if (
-            !normalizedProviders.includes(
+            !normalizedKeys.includes(
                 this.providerKey
             )
         ) {

@@ -84,12 +84,11 @@ function createSamuel(provider = null) {
     // =====================================
 
     const providerRouter =
-        new SamuelInMemoryProviderRouter({
+        new SamuelInMemoryProviderRouter();
 
-            [providerDefinition.key]:
-                providerDefinition.provider
-
-        });
+    providerRouter.registerDefinition(
+        providerDefinition
+    );
 
     // =====================================
     // Provider Selection
@@ -109,7 +108,7 @@ function createSamuel(provider = null) {
 
             null,
 
-            providerRouter.list()
+            providerRouter.listDefinitions()
 
         );
 
