@@ -6,8 +6,8 @@
 const SamuelProviderSelection =
     require("./providerSelection");
 
-const SamuelProviderCapabilityRequirement =
-    require("./providerCapabilityRequirement");
+const SamuelCapabilityRequirement =
+    require("../contracts/capabilityRequirement");
 
 // =====================================
 // Capability Provider Selection
@@ -17,8 +17,7 @@ class SamuelCapabilityProviderSelection
     extends SamuelProviderSelection {
 
     constructor({
-        preferredProvider = null,
-        requirements = {}
+        preferredProvider = null
     } = {}) {
 
         super();
@@ -29,11 +28,6 @@ class SamuelCapabilityProviderSelection
                 : String(preferredProvider)
                     .trim()
                     .toLowerCase();
-
-        this.requirement =
-            new SamuelProviderCapabilityRequirement(
-                requirements
-            );
 
     }
 
@@ -68,6 +62,14 @@ class SamuelCapabilityProviderSelection
 
         }
 
+        const requirement =
+            request?.capabilityRequirement instanceof
+            SamuelCapabilityRequirement
+                ? request.capabilityRequirement
+                : new SamuelCapabilityRequirement(
+                    request?.capabilityRequirement || {}
+                );
+
         const matchingDefinitions =
             availableDefinitions.filter(
                 definition => {
@@ -81,7 +83,7 @@ class SamuelCapabilityProviderSelection
 
                     }
 
-                    return this.requirement.matches(
+                    return requirement.matches(
                         definition.capabilities?.capabilities ||
                         definition.capabilities ||
                         {}
