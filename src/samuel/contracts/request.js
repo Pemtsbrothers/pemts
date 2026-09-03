@@ -11,6 +11,9 @@ const {
     generateTraceId
 } = require("../context/traceId");
 
+const SamuelCapabilityRequirement =
+    require("./capabilityRequirement");
+
 // =====================================
 // Request Contract
 // =====================================
@@ -48,6 +51,14 @@ class SamuelRequest {
         this.metadata =
             options.metadata || {};
 
+        this.capabilityRequirement =
+            options.capabilityRequirement instanceof
+            SamuelCapabilityRequirement
+                ? options.capabilityRequirement
+                : new SamuelCapabilityRequirement(
+                    options.capabilityRequirement || {}
+                );
+
         Object.freeze(this.metadata);
 
         Object.freeze(this);
@@ -75,7 +86,10 @@ class SamuelRequest {
                 this.source,
 
             metadata:
-                this.metadata
+                this.metadata,
+
+            capabilityRequirement:
+                this.capabilityRequirement.toJSON()
 
         };
 
