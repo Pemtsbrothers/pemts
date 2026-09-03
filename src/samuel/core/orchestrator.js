@@ -30,6 +30,9 @@ const SamuelTelemetryService =
 const SamuelProviderRouter =
     require("../routing/providerRouter");
 
+const SamuelProviderSelection =
+    require("../selection/providerSelection");
+
 // =====================================
 // Orchestrator
 // =====================================
@@ -41,7 +44,8 @@ class SamuelOrchestrator {
         observerRegistry = null,
         telemetryService = null,
         providerRouter = null,
-        providerKey = null
+        providerKey = null,
+        providerSelection = null
     ) {
 
         // =====================================
@@ -90,6 +94,24 @@ class SamuelOrchestrator {
 
             throw new Error(
                 "Samuel provider key is required when a provider router is supplied."
+            );
+
+        }
+
+        // =====================================
+        // Validate Provider Selection
+        // =====================================
+
+        if (
+            providerSelection !== null &&
+            !(
+                providerSelection instanceof
+                SamuelProviderSelection
+            )
+        ) {
+
+            throw new Error(
+                "Samuel provider selection must implement the provider selection contract."
             );
 
         }
@@ -182,6 +204,9 @@ class SamuelOrchestrator {
 
         this.providerKey =
             providerKey;
+
+        this.providerSelection =
+            providerSelection;
 
         this.observerRegistry =
             observerRegistry;
