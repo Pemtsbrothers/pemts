@@ -240,7 +240,37 @@ class SamuelOrchestrator {
     // Resolve Provider
     // =====================================
 
-    resolveProvider() {
+    resolveProvider(request = null) {
+
+        if (
+            request &&
+            request.capabilityRequirement &&
+            typeof request.capabilityRequirement.hasRequirements === "function" &&
+            request.capabilityRequirement.hasRequirements()
+        ) {
+
+            if (
+                this.providerRouter === null ||
+                this.providerSelection === null
+            ) {
+
+                throw new Error(
+                    "Samuel capability-aware provider resolution requires a provider router and provider selection."
+                );
+
+            }
+
+            const selectedProviderKey =
+                this.providerSelection.select(
+                    request,
+                    this.providerRouter.listDefinitions()
+                );
+
+            return this.providerRouter.resolve(
+                selectedProviderKey
+            );
+
+        }
 
         if (
             this.providerRouter !== null
@@ -260,14 +290,14 @@ class SamuelOrchestrator {
     // Resolve Provider Name
     // =====================================
 
-    getProviderName() {
+    getProviderName(provider = null) {
 
-        const provider =
-            this.resolveProvider();
+        const resolvedProvider =
+            provider || this.resolveProvider();
 
-        return provider.getName
-            ? provider.getName()
-            : provider.name;
+        return resolvedProvider.getName
+            ? resolvedProvider.getName()
+            : resolvedProvider.name;
 
     }
 
@@ -275,7 +305,10 @@ class SamuelOrchestrator {
     // Create Execution Context
     // =====================================
 
-    createExecutionContext(request) {
+    createExecutionContext(
+        request,
+        provider = null
+    ) {
 
         return new SamuelExecutionContext({
 
@@ -286,7 +319,9 @@ class SamuelOrchestrator {
                 request.traceId,
 
             provider:
-                this.getProviderName(),
+                this.getProviderName(
+                    provider
+                ),
 
             metadata:
                 request.metadata
@@ -348,7 +383,8 @@ class SamuelOrchestrator {
     createResponse(
         request,
         result,
-        executionContext
+        executionContext,
+        provider = null
     ) {
 
         return new SamuelResponse({
@@ -363,7 +399,9 @@ class SamuelOrchestrator {
                 this.identity.name,
 
             provider:
-                this.getProviderName(),
+                this.getProviderName(
+                    provider
+                ),
 
             result,
 
@@ -389,11 +427,14 @@ class SamuelOrchestrator {
             );
 
         const provider =
-            this.resolveProvider();
+            this.resolveProvider(
+                normalizedRequest
+            );
 
         const executionContext =
             this.createExecutionContext(
-                normalizedRequest
+                normalizedRequest,
+                provider
             );
 
         // =====================================
@@ -450,7 +491,9 @@ class SamuelOrchestrator {
 
                 result,
 
-                completedContext
+                completedContext,
+
+                provider
 
             );
 
