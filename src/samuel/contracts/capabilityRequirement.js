@@ -36,6 +36,14 @@ class SamuelCapabilityRequirement {
 
     }
 
+    hasRequirements() {
+
+        return Object.keys(
+            this.requirements
+        ).length > 0;
+
+    }
+
     matches(capabilities = {}) {
 
         if (
