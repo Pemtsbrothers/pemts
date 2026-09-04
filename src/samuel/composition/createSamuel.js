@@ -15,6 +15,9 @@ const SamuelInMemoryProviderRouter =
 const SamuelDefaultProviderSelection =
     require("../selection/defaultProviderSelection");
 
+const SamuelDefaultProviderResolver =
+    require("../resolution/defaultProviderResolver");
+
 const {
     createProviderDefinition
 } =
@@ -100,6 +103,16 @@ function createSamuel(provider = null) {
         );
 
     // =====================================
+    // Provider Resolver
+    // =====================================
+
+    const providerResolver =
+        new SamuelDefaultProviderResolver(
+            providerSelection,
+            providerRouter
+        );
+
+    // =====================================
     // Select Active Provider
     // =====================================
 
@@ -174,7 +187,9 @@ function createSamuel(provider = null) {
 
             observerRegistry,
 
-            telemetryService
+            telemetryService,
+
+            providerResolver
 
         );
 
@@ -187,6 +202,9 @@ function createSamuel(provider = null) {
 
     samuel.providerSelection =
         providerSelection;
+
+    samuel.providerResolver =
+        providerResolver;
 
     samuel.providerKey =
         selectedProviderKey;

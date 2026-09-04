@@ -27,11 +27,8 @@ const SamuelObserverRegistry =
 const SamuelTelemetryService =
     require("../telemetry/telemetryService");
 
-const SamuelProviderRouter =
-    require("../routing/providerRouter");
-
-const SamuelProviderSelection =
-    require("../selection/providerSelection");
+const SamuelProviderResolver =
+    require("../resolution/providerResolver");
 
 // =====================================
 // Orchestrator
@@ -43,9 +40,7 @@ class SamuelOrchestrator {
         provider,
         observerRegistry = null,
         telemetryService = null,
-        providerRouter = null,
-        providerKey = null,
-        providerSelection = null
+        providerResolver = null
     ) {
 
         // =====================================
@@ -71,47 +66,19 @@ class SamuelOrchestrator {
         }
 
         // =====================================
-        // Validate Provider Router
+        // Validate Provider Resolver
         // =====================================
 
         if (
-            providerRouter !== null &&
+            providerResolver !== null &&
             !(
-                providerRouter instanceof SamuelProviderRouter
+                providerResolver instanceof
+                SamuelProviderResolver
             )
         ) {
 
             throw new Error(
-                "Samuel provider router must implement the provider router contract."
-            );
-
-        }
-
-        if (
-            providerRouter !== null &&
-            typeof providerKey !== "string"
-        ) {
-
-            throw new Error(
-                "Samuel provider key is required when a provider router is supplied."
-            );
-
-        }
-
-        // =====================================
-        // Validate Provider Selection
-        // =====================================
-
-        if (
-            providerSelection !== null &&
-            !(
-                providerSelection instanceof
-                SamuelProviderSelection
-            )
-        ) {
-
-            throw new Error(
-                "Samuel provider selection must implement the provider selection contract."
+                "Samuel provider resolver must implement the provider resolver contract."
             );
 
         }
@@ -199,14 +166,8 @@ class SamuelOrchestrator {
         this.provider =
             provider;
 
-        this.providerRouter =
-            providerRouter;
-
-        this.providerKey =
-            providerKey;
-
-        this.providerSelection =
-            providerSelection;
+        this.providerResolver =
+            providerResolver;
 
         this.observerRegistry =
             observerRegistry;
@@ -243,46 +204,16 @@ class SamuelOrchestrator {
     resolveProvider(request = null) {
 
         if (
-            request &&
-            request.capabilityRequirement &&
-            typeof request.capabilityRequirement.hasRequirements === "function" &&
-            request.capabilityRequirement.hasRequirements()
+            this.providerResolver === null
         ) {
 
-            if (
-                this.providerRouter === null ||
-                this.providerSelection === null
-            ) {
-
-                throw new Error(
-                    "Samuel capability-aware provider resolution requires a provider router and provider selection."
-                );
-
-            }
-
-            const selectedProviderKey =
-                this.providerSelection.select(
-                    request,
-                    this.providerRouter.listDefinitions()
-                );
-
-            return this.providerRouter.resolve(
-                selectedProviderKey
-            );
+            return this.provider;
 
         }
 
-        if (
-            this.providerRouter !== null
-        ) {
-
-            return this.providerRouter.resolve(
-                this.providerKey
-            );
-
-        }
-
-        return this.provider;
+        return this.providerResolver.resolve(
+            request
+        );
 
     }
 
