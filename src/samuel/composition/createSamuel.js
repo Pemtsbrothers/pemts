@@ -113,28 +113,6 @@ function createSamuel(provider = null) {
         );
 
     // =====================================
-    // Select Active Provider
-    // =====================================
-
-    const selectedProviderKey =
-        providerSelection.select(
-
-            null,
-
-            providerRouter.listDefinitions()
-
-        );
-
-    // =====================================
-    // Resolve Active Provider
-    // =====================================
-
-    const activeProvider =
-        providerRouter.resolve(
-            selectedProviderKey
-        );
-
-    // =====================================
     // Telemetry Infrastructure
     // =====================================
 
@@ -183,7 +161,7 @@ function createSamuel(provider = null) {
     const samuel =
         new SamuelOrchestrator(
 
-            activeProvider,
+            providerDefinition.provider,
 
             observerRegistry,
 
@@ -207,7 +185,7 @@ function createSamuel(provider = null) {
         providerResolver;
 
     samuel.providerKey =
-        selectedProviderKey;
+        providerDefinition.key;
 
     return samuel;
 
