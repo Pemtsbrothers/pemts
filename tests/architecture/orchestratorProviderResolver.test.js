@@ -74,3 +74,181 @@ test(
 
     }
 );
+
+test(
+    "orchestrator keeps execution context outside the provider boundary",
+    async () => {
+
+        let receivedProviderInput =
+            null;
+
+        const isolatedProvider = {
+
+            name:
+                "isolated-provider",
+
+            async execute(input) {
+
+                receivedProviderInput =
+                    input;
+
+                return {
+                    message:
+                        "provider executed"
+                };
+
+            }
+
+        };
+
+        class ContextBoundaryResolver
+            extends SamuelProviderResolver {
+
+            resolve() {
+
+                return isolatedProvider;
+
+            }
+
+        }
+
+        const samuel =
+            new SamuelOrchestrator(
+                isolatedProvider,
+                null,
+                {
+                    async record() {
+                        return true;
+                    }
+                },
+                new ContextBoundaryResolver()
+            );
+
+        const response =
+            await samuel.process(
+                "Hello Samuel"
+            );
+
+        assert.equal(
+            receivedProviderInput,
+            "Hello Samuel"
+        );
+
+        assert.equal(
+            typeof receivedProviderInput,
+            "string"
+        );
+
+        assert.ok(
+            response.execution
+        );
+
+        assert.ok(
+            response.execution.executionId
+        );
+
+        assert.equal(
+            response.execution.requestId,
+            response.requestId
+        );
+
+        assert.ok(
+            response.execution.traceId
+        );
+
+    }
+);
+
+test(
+    "orchestrator preserves the original provider execution error",
+    async () => {
+
+        const originalError =
+            new Error(
+                "provider execution failed"
+            );
+
+        const failingProvider = {
+
+            name:
+                "failing-provider",
+
+            async execute() {
+
+                throw originalError;
+
+            }
+
+        };
+
+        class FailingProviderResolver
+            extends SamuelProviderResolver {
+
+            resolve() {
+
+                return failingProvider;
+
+            }
+
+        }
+
+        const observedEvents = [];
+
+        const samuel =
+            new SamuelOrchestrator(
+                failingProvider,
+                {
+                    async notify(event) {
+
+                        observedEvents.push(
+                            event
+                        );
+
+                        return [];
+
+                    }
+                },
+                null,
+                new FailingProviderResolver()
+            );
+
+        await assert.rejects(
+            () =>
+                samuel.process(
+                    "Hello Samuel"
+                ),
+            (error) => {
+
+                assert.equal(
+                    error,
+                    originalError
+                );
+
+                return true;
+
+            }
+        );
+
+        const failedEvent =
+            observedEvents.find(
+                (event) =>
+                    event.type ===
+                    "execution.failed"
+            );
+
+        assert.ok(
+            failedEvent
+        );
+
+        assert.equal(
+            failedEvent.error,
+            originalError
+        );
+
+        assert.equal(
+            failedEvent.execution.status,
+            "failed"
+        );
+
+    }
+);
