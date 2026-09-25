@@ -252,3 +252,63 @@ test(
 
     }
 );
+
+test(
+    "orchestrator preserves provider execution when observation infrastructure fails",
+    async () => {
+
+        const authoritativeResult = {
+            message:
+                "authoritative provider result"
+        };
+
+        const successfulProvider = {
+
+            name:
+                "successful-provider",
+
+            async execute() {
+
+                return authoritativeResult;
+
+            }
+
+        };
+
+        const failingObserverRegistry = {
+
+            async notify() {
+
+                throw new Error(
+                    "telemetry infrastructure failed"
+                );
+
+            }
+
+        };
+
+        const samuel =
+            new SamuelOrchestrator(
+                successfulProvider,
+                failingObserverRegistry,
+                null,
+                null
+            );
+
+        const response =
+            await samuel.process(
+                "Hello Samuel"
+            );
+
+        assert.deepEqual(
+            response.result,
+            authoritativeResult
+        );
+
+        assert.equal(
+            response.provider,
+            "successful-provider"
+        );
+
+    }
+);
