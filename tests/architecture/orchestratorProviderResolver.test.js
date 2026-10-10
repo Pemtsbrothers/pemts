@@ -312,3 +312,78 @@ test(
 
     }
 );
+
+
+test(
+    "orchestrator preserves provider results when an observer returns a failed observation result",
+    async () => {
+        const authoritativeResult = {
+            message: "authoritative provider result"
+        };
+
+        const successfulProvider = {
+            name: "successful-provider",
+
+            async execute() {
+                return authoritativeResult;
+            }
+        };
+
+        const failedObservation = {
+            observerIndex: 0,
+            status: "failed",
+            result: null,
+            error: {
+                name: "Error",
+                message: "telemetry destination failed"
+            }
+        };
+
+        const observedEvents = [];
+
+        const registry = {
+            async notify(event) {
+                observedEvents.push(event);
+
+                return [failedObservation];
+            }
+        };
+
+        const samuel = new SamuelOrchestrator(
+            successfulProvider,
+            registry,
+            null,
+            null
+        );
+
+        const response = await samuel.process("Hello Samuel");
+
+        assert.deepEqual(
+            response.result,
+            authoritativeResult
+        );
+
+        assert.equal(
+            response.provider,
+            "successful-provider"
+        );
+
+        assert.ok(
+            observedEvents.some(
+                event => event.type === "execution.started"
+            )
+        );
+
+        assert.ok(
+            observedEvents.some(
+                event => event.type === "execution.completed"
+            )
+        );
+
+        assert.equal(
+            Object.hasOwn(response, "observationResults"),
+            false,
+            "The existing response contract should remain unchanged."
+        );
+    }
+);
