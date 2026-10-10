@@ -136,11 +136,21 @@ class SamuelTelemetryObserver {
         // Persist Telemetry
         // =====================================
 
+        let sinkError = null;
+
         if (this.sink !== null) {
 
-            await this.sink.write(
-                record
-            );
+            try {
+
+                await this.sink.write(
+                    record
+                );
+
+            } catch (error) {
+
+                sinkError = error;
+
+            }
 
         }
 
@@ -148,11 +158,37 @@ class SamuelTelemetryObserver {
         // Record Metrics
         // =====================================
 
+        let metricsError = null;
+
         if (this.metricsCollector !== null) {
 
-            await this.metricsCollector.record(
-                record
-            );
+            try {
+
+                await this.metricsCollector.record(
+                    record
+                );
+
+            } catch (error) {
+
+                metricsError = error;
+
+            }
+
+        }
+
+        // =====================================
+        // Resolve Destination Failures
+        // =====================================
+
+        if (sinkError !== null) {
+
+            throw sinkError;
+
+        }
+
+        if (metricsError !== null) {
+
+            throw metricsError;
 
         }
 
