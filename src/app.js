@@ -1,5 +1,7 @@
 const express = require("express");
 const path = require("path");
+const fs = require("fs").promises;
+const config = require("./config/config");
 
 const helmet = require("helmet");
 const cors = require("cors");
@@ -58,7 +60,8 @@ app.use(
 
 app.use(
     express.static(
-        path.join(__dirname, "../public")
+        path.join(__dirname, "../public"),
+        { index: false }
     )
 );
 
@@ -88,12 +91,17 @@ app.use("/api/v1", v1Routes);
 // Root
 // =====================================
 
-app.get("/", (req, res) => {
+app.get("/", async (req, res, next) => {
+    try {
+        const homepagePath = path.join(__dirname, "../public/index.html");
+        const homepage = await fs.readFile(homepagePath, "utf8");
 
-    res.sendFile(
-        path.join(__dirname, "../public/index.html")
-    );
-
+        res.type("html").send(
+            homepage.replace(/__PEMTS_ATLAS_VERSION__/g, config.version)
+        );
+    } catch (error) {
+        next(error);
+    }
 });
 
 // =====================================

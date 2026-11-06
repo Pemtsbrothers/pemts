@@ -1,39 +1,48 @@
-# PEMTS Atlas v0.6.3 Release Checklist
+# PEMTS Atlas Release Checklist
 
-## Backend
+Use this checklist for each proposed platform release.
 
-- [x] Authentication
-- [x] Authorization
-- [x] Dashboard
-- [x] Projects
-- [x] Services
-- [x] Users
+## Release identity
 
-## Security
+- [ ] Release version: `vX.Y.Z`
+- [ ] Release name/theme:
+- [ ] Release date:
+- [ ] Scope approved.
+- [ ] Related architecture decisions reviewed.
 
-- [x] JWT
-- [x] Password Hashing
-- [x] Helmet
-- [x] Rate Limiting
+## Version authority
+
+- [ ] `package.json` contains the approved version.
+- [ ] `package-lock.json` matches `package.json`.
+- [ ] Runtime configuration reads the package version.
+- [ ] API responses use the canonical version.
+- [ ] Swagger uses the canonical version.
+- [ ] Public homepage displays the canonical version.
+- [ ] Company metadata contains no duplicate platform version.
+- [ ] Samuel component identity version remains independently governed.
 
 ## Documentation
 
-- [x] README
-- [x] CHANGELOG
-- [x] RELEASE_NOTES
-- [x] ROADMAP
-- [x] VERSION
-- [x] Swagger
+- [ ] README.md reviewed.
+- [ ] VERSION.md updated.
+- [ ] CHANGELOG.md updated.
+- [ ] RELEASE_NOTES.md updated.
+- [ ] ROADMAP.md updated.
+- [ ] Relevant ADRs and architecture indexes updated.
 
-## Developer Tools
+## Verification
 
-- [x] User Listing
-- [x] Promote Admin
-- [x] Change Role
-- [x] Delete User
+- [ ] `npm run version:check`
+- [ ] `node --test tests/architecture/*.test.js`
+- [ ] Relevant application tests executed.
+- [ ] `git diff --check`
+- [ ] Full diff reviewed.
+- [ ] No unapproved architecture changes.
 
-## Release
+## Release approval
 
-- [ ] Git Commit
-- [ ] Git Tag
-- [ ] Push to GitHub
+- [ ] Release checkpoint approved.
+- [ ] Commit created.
+- [ ] Git tag created against the approved commit.
+- [ ] Commit and tag pushed.
+- [ ] Release record verified.

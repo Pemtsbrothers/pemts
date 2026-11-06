@@ -1,4 +1,5 @@
 const swaggerJsdoc = require("swagger-jsdoc");
+const config = require("../config/config");
 
 const options = {
     definition: {
@@ -6,7 +7,7 @@ const options = {
 
         info: {
             title: "PEMTS Platform API",
-            version: "0.7.0",
+            version: config.version,
             description: "Official REST API for the PEMTS Platform"
         },
 

@@ -153,7 +153,7 @@ const getCompany = asyncHandler(async (req, res) => {
     res.status(200).json({
         success: true,
         message: "Company information retrieved successfully.",
-        data: company,
+        data: { ...company, version: config.version },
         meta: {
             timestamp: new Date().toISOString()
         }

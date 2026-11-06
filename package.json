@@ -12,7 +12,8 @@
     "users:admin": "node scripts/makeAdmin.js",
     "users:role": "node scripts/changeRole.js",
     "users:delete": "node scripts/deleteUser.js",
-    "db:migrate": "node scripts/database/migrate.js"
+    "db:migrate": "node scripts/database/migrate.js",
+    "version:check": "node scripts/check-version.js"
   },
   "keywords": [
     "pemts",

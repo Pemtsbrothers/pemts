@@ -1,7 +1,6 @@
 module.exports = {
     name: "PEMTS",
     legalName: "PEMTS Brothers Ltd",
-    version: "0.3.0",
     stage: "Foundation",
 
     founded: 2025,

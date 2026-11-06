@@ -6,6 +6,21 @@ This project follows a structured release process where each version builds upon
 
 ---
 
+# [0.7.0] - 2026-08-13
+
+### Added
+- User profile foundation with display name, username, avatar, and biography.
+- Authenticated `GET /users/me` and `PATCH /users/me` endpoints.
+- Profile database migration and migration tracking.
+- Migration CLI support.
+
+### Improved
+- Profile validation and API documentation.
+- Identity and user experience foundations.
+
+**Release tag:** `v0.7.0`
+**Release commit:** `2e9a0815cb7c33149dd84fbb9c47602e7ab797d7`
+
 # [0.6.1] - 2026-07-31 (Atlas)
 
 ## Added

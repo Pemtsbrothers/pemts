@@ -47,6 +47,8 @@ integrated into the Express application.
 
 **Platform:** PEMTS Atlas
 **Version:** 0.7.0
+
+**Version authority:** `package.json` is the canonical source for the PEMTS Atlas platform version. Runtime configuration, API responses, Swagger, and the public homepage derive their version from it. See `VERSION.md` and ADR-002.
 **License:** MIT
 
 See [VERSION.md](./VERSION.md) for the project version record.

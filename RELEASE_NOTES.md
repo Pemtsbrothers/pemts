@@ -28,3 +28,12 @@ npm run users:admin -- email
 npm run users:role -- email role
 npm run users:delete -- email
 npm run db:migrate
+```
+
+
+## Release record
+
+- **Release date:** 13 August 2026
+- **Release tag:** `v0.7.0`
+- **Release commit:** `2e9a0815cb7c33149dd84fbb9c47602e7ab797d7`
+- **Release identity:** PEMTS Atlas — Identity and Experience

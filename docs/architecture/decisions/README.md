@@ -155,6 +155,7 @@ not automatically prove every architectural property.
 | Identifier | Decision | Status |
 |---|---|---|
 | ADR-001 | Bounded Observation Diagnostic Retention | Accepted |
+| ADR-002 | Canonical Platform Versioning and Release Metadata | Accepted | 2026-11-05 |
 
 ### ADR-001
 
