@@ -40,6 +40,7 @@ ADRs use sequential identifiers:
 - ADR-001
 - ADR-002
 - ADR-003
+- ADR-004
 
 Rules:
 
@@ -152,10 +153,12 @@ not automatically prove every architectural property.
 
 ## 7. ADR Register
 
-| Identifier | Decision | Status |
-|---|---|---|
-| ADR-001 | Bounded Observation Diagnostic Retention | Accepted |
+| Identifier | Decision | Status | Date |
+|---|---|---|---|
+| ADR-001 | Bounded Observation Diagnostic Retention | Accepted | 2026-11-02 |
 | ADR-002 | Canonical Platform Versioning and Release Metadata | Accepted | 2026-11-05 |
+| ADR-003 | Correlated Execution Lifecycle and Failure Classification | Proposed | 2026-11-16 |
+| ADR-004 | Samuel Application Integration and Execution Boundary | Proposed | 2026-11-17 |
 
 ### ADR-001
 
@@ -163,6 +166,23 @@ not automatically prove every architectural property.
 
 Defines the bounded, in-memory retention policy for failed observer results
 within Samuel's orchestrator.
+
+### ADR-003
+[Correlated Execution Lifecycle and Failure Classification](./ADR-003-correlated-execution-lifecycle-and-failure-classification.md)
+
+Proposes a correlated execution lifecycle for Samuel, including provider
+resolution timing, immutable execution context snapshots and explicit
+failure-stage classification. This proposal remains subject to formal
+architectural approval.
+
+### ADR-004
+
+[Samuel Application Integration and Execution Boundary](./ADR-004-samuel-application-integration-and-execution-boundary.md)
+
+Proposes a controlled application-facing integration boundary for Samuel,
+including authentication, capability authorization, application isolation,
+provider independence, safe error handling and future PUTG coordination.
+This proposal remains subject to formal architectural approval.
 
 ## 8. Review and Maintenance
 

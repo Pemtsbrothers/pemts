@@ -28,7 +28,9 @@ class SamuelExecutionEvent {
 
         execution,
 
-        error = null
+        error = null,
+
+        failureStage = null
 
     } = {}) {
 
@@ -61,6 +63,9 @@ class SamuelExecutionEvent {
         this.error =
             error;
 
+        this.failureStage =
+            failureStage;
+
         this.occurredAt =
             new Date().toISOString();
 
@@ -84,6 +89,9 @@ class SamuelExecutionEvent {
 
             error:
                 this.error,
+
+            failureStage:
+                this.failureStage,
 
             occurredAt:
                 this.occurredAt

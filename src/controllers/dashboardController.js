@@ -1,25 +1,8 @@
 const dashboardService = require("../services/dashboardService");
 const asyncHandler = require("../utils/asyncHandler");
+const { createDashboardController } = require("./dashboardControllerFactory");
 
-// =====================================
-// Dashboard Statistics
-// =====================================
-
-const getDashboard = asyncHandler(async (req, res) => {
-
-    const stats = await dashboardService.getDashboardStats();
-
-    res.status(200).json({
-        success: true,
-        message: "Dashboard statistics retrieved successfully.",
-        data: stats,
-        meta: {
-            timestamp: new Date().toISOString()
-        }
-    });
-
+module.exports = createDashboardController({
+    dashboardService,
+    asyncHandler
 });
-
-module.exports = {
-    getDashboard
-};

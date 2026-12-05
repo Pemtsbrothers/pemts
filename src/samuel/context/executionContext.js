@@ -42,7 +42,9 @@ class SamuelExecutionContext {
 
         model = null,
 
-        metadata = {}
+        metadata = {},
+
+        startedAt = null
 
     } = {}) {
 
@@ -63,7 +65,7 @@ class SamuelExecutionContext {
             model;
 
         this.startedAt =
-            new Date().toISOString();
+            startedAt || new Date().toISOString();
 
         this.status =
             EXECUTION_STATUS.RUNNING;
@@ -80,6 +82,47 @@ class SamuelExecutionContext {
         Object.freeze(this.metadata);
 
         Object.freeze(this);
+
+    }
+
+    // =====================================
+    // Derive Provider-Associated Snapshot
+    // =====================================
+
+    withProvider(provider, model = this.model) {
+
+        if (
+            this.status !== EXECUTION_STATUS.RUNNING
+        ) {
+
+            throw new Error(
+                "Only a running execution context can change provider snapshots."
+            );
+
+        }
+
+        return new SamuelExecutionContext({
+
+            requestId:
+                this.requestId,
+
+            traceId:
+                this.traceId,
+
+            executionId:
+                this.executionId,
+
+            provider,
+
+            model,
+
+            metadata:
+                this.metadata,
+
+            startedAt:
+                this.startedAt
+
+        });
 
     }
 

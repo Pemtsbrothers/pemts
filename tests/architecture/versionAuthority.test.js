@@ -36,6 +36,9 @@ test("homepage contains runtime version placeholder", () => {
 });
 
 test("static middleware does not bypass dynamic homepage", () => {
-    assert.match(source("src/app.js"), /\{\s*index:\s*false\s*\}/);
-    assert.match(source("src/app.js"), /config\.version/);
+    const appSource = source("src/createApp.js");
+
+    assert.match(appSource, /\{\s*index:\s*false\s*\}/);
+    assert.match(appSource, /app\.get\(["']\/["']/);
+    assert.match(appSource, /config\.version/);
 });

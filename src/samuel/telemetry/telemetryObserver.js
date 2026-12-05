@@ -127,6 +127,9 @@ class SamuelTelemetryObserver {
                         event.error
                     ),
 
+                failureStage:
+                    event.failureStage,
+
                 occurredAt:
                     event.occurredAt
 

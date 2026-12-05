@@ -358,9 +358,9 @@ class SamuelOrchestrator {
                 request.traceId,
 
             provider:
-                this.getProviderName(
-                    provider
-                ),
+                provider
+                    ? this.getProviderName(provider)
+                    : null,
 
             metadata:
                 request.metadata
@@ -376,7 +376,8 @@ class SamuelOrchestrator {
     createExecutionEvent(
         type,
         execution,
-        error = null
+        error = null,
+        failureStage = null
     ) {
 
         return new SamuelExecutionEvent({
@@ -385,7 +386,9 @@ class SamuelOrchestrator {
 
             execution,
 
-            error
+            error,
+
+            failureStage
 
         });
 
@@ -548,15 +551,12 @@ class SamuelOrchestrator {
                 request
             );
 
-        const provider =
-            this.resolveProvider(
-                normalizedRequest
-            );
+        // Establish lifecycle identity and timing
+        // before provider resolution begins.
 
-        const executionContext =
+        let executionContext =
             this.createExecutionContext(
-                normalizedRequest,
-                provider
+                normalizedRequest
             );
 
         // =====================================
@@ -576,11 +576,40 @@ class SamuelOrchestrator {
             startedEvent
         );
 
+        let provider = null;
+
+        let failureStage =
+            "provider_resolution";
+
         // =====================================
-        // Provider Execution
+        // Provider Resolution and Execution
         // =====================================
 
         try {
+
+            provider =
+                this.resolveProvider(
+                    normalizedRequest
+                );
+
+            if (
+                !provider ||
+                typeof provider.execute !== "function"
+            ) {
+
+                throw new Error(
+                    "Resolved provider must implement execute()."
+                );
+
+            }
+
+            executionContext =
+                executionContext.withProvider(
+                    this.getProviderName(provider)
+                );
+
+            failureStage =
+                "provider_execution";
 
             const result =
                 await provider.execute(
@@ -588,11 +617,31 @@ class SamuelOrchestrator {
                 );
 
             // =====================================
-            // Execution Completed
+            // Response Construction
             // =====================================
+
+            failureStage =
+                "response_construction";
 
             const completedContext =
                 executionContext.complete();
+
+            const response =
+                this.createResponse(
+
+                    normalizedRequest,
+
+                    result,
+
+                    completedContext,
+
+                    provider
+
+                );
+
+            // =====================================
+            // Execution Completed
+            // =====================================
 
             const completedEvent =
                 this.createExecutionEvent(
@@ -607,17 +656,7 @@ class SamuelOrchestrator {
                 completedEvent
             );
 
-            return this.createResponse(
-
-                normalizedRequest,
-
-                result,
-
-                completedContext,
-
-                provider
-
-            );
+            return response;
 
         } catch (error) {
 
@@ -635,7 +674,9 @@ class SamuelOrchestrator {
 
                     failedContext.toJSON(),
 
-                    error
+                    error,
+
+                    failureStage
 
                 );
 
@@ -643,15 +684,13 @@ class SamuelOrchestrator {
                 failedEvent
             );
 
-            // Preserve the original provider
-            // or execution error.
+            // Preserve the original operational error.
 
             throw error;
 
         }
 
     }
-
 }
 
 // =====================================

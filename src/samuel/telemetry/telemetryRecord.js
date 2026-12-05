@@ -46,6 +46,8 @@ class SamuelTelemetryRecord {
 
         error = null,
 
+        failureStage = null,
+
         occurredAt = null
 
     } = {}) {
@@ -95,6 +97,9 @@ class SamuelTelemetryRecord {
         this.error =
             error;
 
+        this.failureStage =
+            failureStage;
+
         this.occurredAt =
             occurredAt ||
             new Date().toISOString();
@@ -143,6 +148,9 @@ class SamuelTelemetryRecord {
 
             error:
                 this.error,
+
+            failureStage:
+                this.failureStage,
 
             occurredAt:
                 this.occurredAt
